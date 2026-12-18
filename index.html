@@ -2,98 +2,68 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SCHOOLLINK — Kết nối tài sản – Kết nối nhà trường</title>
-
-    <!-- Google Fonts: Nunito & Quicksand -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Font Awesome Icons -->
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-
-    <!-- QRCode.js & Canvas Confetti -->
+    <!-- Firebase SDK (Compat v10) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <!-- QRCode & Confetti -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <style>
-      /* ==========================================================================
-         1. HỆ THỐNG MÀU PASTEL TƯƠI SÁNG & KHOẢNG CÁCH THOÁNG ĐÃNG
-         ========================================================================== */
       :root {
-        --teal: #14b8a6;
-        --teal-dark: #0d9488;
-        --teal-soft: #e6fffa;
-        --coral: #f43f5e;
-        --coral-soft: #fff1f2;
-        --amber: #f59e0b;
-        --amber-soft: #fffbeb;
-        --lavender: #8b5cf6;
-        --lavender-soft: #f5f3ff;
-        --sky: #0ea5e9;
-        --sky-soft: #f0f9ff;
-
-        --status-none: #cbd5e1;
-        --status-enough: #22c55e;
-        --status-surplus: #3b82f6;
-        --status-shortage: #eab308;
-        --status-broken: #ef4444;
-
-        --surface: #ffffff;
-        --text-main: #1e293b;
+        --font-display: "Quicksand", "Be Vietnam Pro", system-ui, sans-serif;
+        --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+        --bg-page: #f0fdfa;
+        --text-main: #0f172a;
         --text-muted: #64748b;
         --border: #e2e8f0;
-
-        --shadow-card:
-          0 14px 34px -8px rgba(15, 23, 42, 0.08),
-          0 4px 12px -2px rgba(15, 23, 42, 0.04);
-        --shadow-btn: 0 8px 18px -4px rgba(20, 184, 166, 0.35);
-
+        --teal: #14b8a6;
+        --teal-dark: #0f766e;
+        --teal-soft: #ccfbf1;
+        --sky: #0ea5e9;
+        --sky-soft: #e0f2fe;
+        --lavender: #8b5cf6;
+        --lavender-soft: #ede9fe;
+        --coral: #f43f5e;
+        --coral-soft: #ffe4e6;
+        --amber: #f59e0b;
         --radius-sm: 14px;
         --radius-md: 18px;
         --radius-lg: 24px;
-        --radius-full: 9999px;
-
-        --font-body: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-display: "Quicksand", "Nunito", sans-serif;
+        --radius-full: 999px;
+        --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+        --shadow-btn: 0 8px 18px -4px rgba(14, 165, 233, 0.35);
       }
 
-      *,
-      *::before,
-      *::after {
+      * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
 
-      html,
       body {
-        width: 100%;
-        min-height: 100vh;
         font-family: var(--font-body);
-        font-size: 16px;
-        line-height: 1.6;
-        letter-spacing: 0.01em;
         color: var(--text-main);
         background: linear-gradient(
           135deg,
-          #fffbeb 0%,
-          #f0fdf9 35%,
-          #fff1f2 70%,
-          #f0f9ff 100%
+          #f0fdfa 0%,
+          #eff6ff 50%,
+          #f5f3ff 100%
         );
+        min-height: 100vh;
+        line-height: 1.5;
         overflow-x: hidden;
-        position: relative;
       }
 
       button,
@@ -101,23 +71,18 @@
       select,
       textarea {
         font-family: inherit;
-        font-size: inherit;
-        line-height: 1.5;
-        letter-spacing: 0.01em;
-        color: inherit;
+        border: none;
+        background: none;
       }
 
       button {
         cursor: pointer;
-        border: none;
-        background: none;
       }
 
       .hidden {
         display: none !important;
       }
 
-      /* Bong bóng Pastel trôi nhẹ ở nền */
       .bg-blobs {
         position: fixed;
         inset: 0;
@@ -129,59 +94,45 @@
       .blob {
         position: absolute;
         border-radius: 50%;
-        filter: blur(55px);
-        opacity: 0.5;
-        animation: floatBlob 10s ease-in-out infinite;
+        filter: blur(60px);
+        opacity: 0.45;
       }
 
       .blob-1 {
-        width: 280px;
-        height: 280px;
+        width: 320px;
+        height: 320px;
         background: #99f6e4;
-        top: -70px;
+        top: -80px;
         left: -60px;
       }
       .blob-2 {
-        width: 300px;
-        height: 300px;
-        background: #fecdd3;
-        top: 25%;
-        right: -80px;
-        animation-delay: 2.5s;
+        width: 280px;
+        height: 280px;
+        background: #bae6fd;
+        top: 18%;
+        right: -70px;
       }
       .blob-3 {
         width: 260px;
         height: 260px;
         background: #ddd6fe;
         bottom: -60px;
-        left: 18%;
-        animation-delay: 5s;
+        left: 10%;
       }
       .blob-4 {
-        width: 220px;
-        height: 220px;
-        background: #fde68a;
-        bottom: 12%;
-        right: 12%;
-        animation-delay: 7s;
-      }
-
-      @keyframes floatBlob {
-        0%,
-        100% {
-          transform: translateY(0px) scale(1);
-        }
-        50% {
-          transform: translateY(-18px) scale(1.06);
-        }
+        width: 240px;
+        height: 240px;
+        background: #fecdd3;
+        bottom: 10%;
+        right: 8%;
       }
 
       @keyframes popIn {
-        0% {
+        from {
           opacity: 0;
-          transform: translateY(14px) scale(0.97);
+          transform: translateY(8px) scale(0.98);
         }
-        100% {
+        to {
           opacity: 1;
           transform: translateY(0) scale(1);
         }
@@ -194,27 +145,22 @@
         }
         100% {
           opacity: 0;
-          transform: translate(-50%, -44px) scale(1.45);
+          transform: translate(-50%, -44px) scale(1.4);
         }
       }
 
       .animate-pop {
-        animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: popIn 0.28s ease forwards;
       }
 
-      /* Container chính */
       .app-container {
         position: relative;
         z-index: 1;
-        width: 100%;
-        max-width: 1020px;
+        max-width: 960px;
         margin: 0 auto;
-        padding: 20px 16px 86px;
+        padding: 20px 16px 96px;
       }
 
-      /* ==========================================================================
-         2. HEADER & 3 TAB ĐIỀU HƯỚNG
-         ========================================================================== */
       .hero-banner {
         background: linear-gradient(
           135deg,
@@ -259,6 +205,25 @@
         opacity: 0.96;
       }
 
+      .sync-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        background: #dcfce7;
+        color: #15803d;
+        border: 1.5px solid #86efac;
+      }
+
+      .sync-pill.offline {
+        background: #fee2e2;
+        color: #b91c1c;
+        border-color: #fca5a5;
+      }
+
       .nav-bar {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -299,9 +264,6 @@
         box-shadow: 0 6px 16px rgba(20, 184, 166, 0.32);
       }
 
-      /* ==========================================================================
-         3. CARD & SECTION STYLES
-         ========================================================================== */
       .card {
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(12px);
@@ -330,7 +292,6 @@
         margin: 22px 0;
       }
 
-      /* Thanh trạng thái ngang 10B1 -> 12B11 */
       .linear-status-bar {
         display: flex;
         gap: 8px;
@@ -358,19 +319,16 @@
       .status-pill-item:hover {
         transform: translateY(-2px);
       }
-
       .status-pill-item.active-class {
         box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.25);
         transform: translateY(-2px);
       }
-
       .status-pill-name {
         font-family: var(--font-display);
         font-size: 0.78rem;
         font-weight: 800;
         line-height: 1.2;
       }
-
       .status-pill-delta {
         font-size: 0.72rem;
         font-weight: 800;
@@ -404,7 +362,6 @@
         color: #991b1b;
       }
 
-      /* Giới thiệu trường em */
       .school-row {
         display: flex;
         align-items: center;
@@ -424,13 +381,11 @@
         transform: translateY(-2px);
         box-shadow: 0 8px 20px rgba(14, 165, 233, 0.16);
       }
-
       .school-row-left {
         display: flex;
         align-items: center;
         gap: 14px;
       }
-
       .school-icon {
         width: 46px;
         height: 46px;
@@ -444,20 +399,17 @@
         box-shadow: 0 4px 10px rgba(14, 165, 233, 0.14);
         flex-shrink: 0;
       }
-
       .school-title {
         font-family: var(--font-display);
         font-size: 1.02rem;
         font-weight: 700;
         color: var(--text-main);
       }
-
       .school-sub {
         font-size: 0.86rem;
         color: var(--text-muted);
       }
 
-      /* Thông tin tài sản */
       .asset-box {
         display: flex;
         align-items: center;
@@ -479,7 +431,6 @@
         align-items: center;
         gap: 12px;
       }
-
       .color-dot {
         width: 22px;
         height: 22px;
@@ -490,7 +441,6 @@
           0 0 0 4px #ffffff,
           0 0 0 6px rgba(15, 23, 42, 0.08);
       }
-
       .class-badge {
         display: inline-flex;
         align-items: center;
@@ -503,13 +453,11 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
       }
 
-      /* 3 thẻ chọn báo cáo */
       .report-list {
         display: flex;
         flex-direction: column;
         gap: 12px;
       }
-
       .report-option {
         display: flex;
         align-items: flex-start;
@@ -523,12 +471,10 @@
         text-align: left;
         width: 100%;
       }
-
       .report-option:hover {
         transform: translateY(-2px);
         box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
       }
-
       .report-emoji {
         width: 46px;
         height: 46px;
@@ -539,7 +485,6 @@
         font-size: 1.4rem;
         flex-shrink: 0;
       }
-
       .report-option-found .report-emoji {
         background: var(--teal-soft);
       }
@@ -549,7 +494,6 @@
       .report-option-inventory .report-emoji {
         background: var(--lavender-soft);
       }
-
       .report-option-found.selected {
         border-color: var(--teal);
         background: var(--teal-soft);
@@ -562,24 +506,20 @@
         border-color: var(--lavender);
         background: var(--lavender-soft);
       }
-
       .report-option-content {
         flex: 1;
         min-width: 0;
       }
-
       .report-option-title {
         font-family: var(--font-display);
         font-weight: 700;
         font-size: 1.05rem;
         color: var(--text-main);
       }
-
       .report-option-desc {
         font-size: 0.88rem;
         color: var(--text-muted);
       }
-
       .report-check {
         width: 24px;
         height: 24px;
@@ -591,7 +531,6 @@
         flex-shrink: 0;
         margin-top: 10px;
       }
-
       .report-option-found.selected .report-check {
         border-color: var(--teal);
         background: var(--teal);
@@ -616,7 +555,6 @@
         border: 2px dashed #cbd5e1;
         animation: popIn 0.28s ease forwards;
       }
-
       .form-label {
         display: block;
         font-size: 0.9rem;
@@ -624,7 +562,6 @@
         margin-bottom: 6px;
         color: var(--text-main);
       }
-
       .form-input,
       .form-select,
       .form-textarea {
@@ -641,21 +578,18 @@
           border-color 0.2s ease,
           box-shadow 0.2s ease;
       }
-
       .form-input:focus,
       .form-select:focus,
       .form-textarea:focus {
         border-color: var(--teal);
         box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.14);
       }
-
       .form-grid-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 12px;
       }
 
-      /* Buttons */
       .btn {
         display: inline-flex;
         align-items: center;
@@ -670,7 +604,6 @@
           transform 0.15s ease,
           box-shadow 0.15s ease;
       }
-
       .btn:hover {
         transform: translateY(-2px);
       }
@@ -685,7 +618,6 @@
       .btn-block {
         width: 100%;
       }
-
       .btn-teal {
         background: linear-gradient(135deg, var(--teal), var(--sky));
         color: #fff;
@@ -724,13 +656,11 @@
         align-items: center;
         gap: 5px;
       }
-
       .btn-del-mini:hover:not(:disabled) {
         background: var(--coral);
         color: #ffffff;
       }
 
-      /* Admin Bar & Panel */
       .admin-bar {
         display: flex;
         align-items: center;
@@ -762,7 +692,6 @@
         flex-wrap: wrap;
         margin-top: 12px;
       }
-
       .hollow-ring-chart {
         width: 162px;
         height: 162px;
@@ -773,7 +702,6 @@
         justify-content: center;
         flex-shrink: 0;
       }
-
       .hollow-ring-chart::after {
         content: "";
         position: absolute;
@@ -782,14 +710,12 @@
         background: #ffffff;
         pointer-events: none;
       }
-
       .ring-center-label {
         position: relative;
         z-index: 2;
         text-align: center;
         line-height: 1.25;
       }
-
       .ring-legend-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(145px, 1fr));
@@ -797,7 +723,6 @@
         flex: 1;
         min-width: 220px;
       }
-
       .ring-legend-item {
         display: flex;
         align-items: center;
@@ -810,7 +735,6 @@
         font-size: 0.86rem;
         font-weight: 800;
       }
-
       .ring-swatch {
         width: 13px;
         height: 13px;
@@ -818,19 +742,16 @@
         flex-shrink: 0;
       }
 
-      /* CSKH Queue in Admin */
       .admin-sub-panel {
         margin-top: 20px;
         padding-top: 18px;
         border-top: 2px dashed #e2e8f0;
       }
-
       .cskh-queue-list {
         display: flex;
         flex-direction: column;
         gap: 10px;
       }
-
       .cskh-req-card {
         display: flex;
         align-items: center;
@@ -842,7 +763,6 @@
         background: #f0f9ff;
         border: 1.5px solid #bae6fd;
       }
-
       .cskh-req-actions {
         display: flex;
         align-items: center;
@@ -850,7 +770,6 @@
         flex-wrap: wrap;
       }
 
-      /* 33-class Admin Inventory Table */
       .table-scroll {
         width: 100%;
         overflow-x: auto;
@@ -860,14 +779,12 @@
         max-height: 360px;
         overflow-y: auto;
       }
-
       .admin-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.84rem;
         min-width: 640px;
       }
-
       .admin-table th {
         position: sticky;
         top: 0;
@@ -879,7 +796,6 @@
         border-bottom: 1.5px solid #e2e8f0;
         z-index: 2;
       }
-
       .admin-table td {
         padding: 9px 12px;
         border-bottom: 1px solid #f1f5f9;
@@ -897,7 +813,6 @@
         font-size: 0.76rem;
         font-weight: 800;
       }
-
       .badge-locked {
         display: inline-flex;
         align-items: center;
@@ -909,7 +824,6 @@
         font-size: 0.76rem;
         font-weight: 800;
       }
-
       .toggle-lock-btn {
         padding: 6px 12px;
         border-radius: 999px;
@@ -920,18 +834,15 @@
         gap: 6px;
         transition: all 0.16s ease;
       }
-
       .toggle-lock-btn.is-locked {
         background: #22c55e;
         color: #ffffff;
       }
-
       .toggle-lock-btn.is-open {
         background: #ef4444;
         color: #ffffff;
       }
 
-      /* Stepper chọn số ghế Dư / Thiếu / Hư chính xác (- / +) */
       .delta-stepper-box {
         background: #ffffff;
         border: 2px solid #c4b5fd;
@@ -940,7 +851,6 @@
         margin-bottom: 14px;
         animation: popIn 0.2s ease forwards;
       }
-
       .delta-stepper-row {
         display: flex;
         align-items: center;
@@ -948,7 +858,6 @@
         gap: 10px;
         margin-top: 8px;
       }
-
       .delta-step-btn {
         width: 40px;
         height: 40px;
@@ -963,12 +872,10 @@
         border: 2px solid #ddd6fe;
         transition: all 0.15s ease;
       }
-
       .delta-step-btn:hover {
         background: #7c3aed;
         color: #ffffff;
       }
-
       .delta-step-input {
         width: 82px;
         text-align: center;
@@ -980,7 +887,6 @@
         border: 2px solid #ddd6fe;
         outline: none;
       }
-
       .count-locked-badge {
         display: inline-flex;
         align-items: center;
@@ -994,7 +900,6 @@
         font-weight: 800;
       }
 
-      /* Anti-spam cooldown banner & filter pills */
       .cooldown-banner {
         margin-top: 14px;
         padding: 12px 14px;
@@ -1005,7 +910,6 @@
         font-size: 0.86rem;
         font-weight: 800;
       }
-
       .cooldown-progress-wrap {
         width: 100%;
         height: 7px;
@@ -1014,7 +918,6 @@
         overflow: hidden;
         margin-top: 8px;
       }
-
       .cooldown-progress-bar {
         height: 100%;
         width: 100%;
@@ -1028,7 +931,6 @@
         gap: 8px;
         margin-bottom: 14px;
       }
-
       .filter-pill {
         padding: 7px 14px;
         border-radius: var(--radius-full);
@@ -1038,12 +940,10 @@
         font-weight: 800;
         transition: all 0.16s ease;
       }
-
       .filter-pill:hover {
         background: #e2e8f0;
         color: var(--text-main);
       }
-
       .filter-pill.active {
         background: linear-gradient(135deg, var(--teal), var(--sky));
         color: #ffffff;
@@ -1057,7 +957,6 @@
         flex-wrap: wrap;
         margin-bottom: 6px;
       }
-
       .quick-fill-btn {
         padding: 5px 11px;
         border-radius: var(--radius-full);
@@ -1066,12 +965,10 @@
         font-size: 0.78rem;
         font-weight: 800;
       }
-
       .quick-fill-btn:hover {
         background: #e9d5ff;
       }
 
-      /* Floating round CSKH button */
       .cskh-circle-btn {
         position: fixed;
         right: 18px;
@@ -1094,11 +991,9 @@
         font-weight: 800;
         transition: transform 0.18s ease;
       }
-
       .cskh-circle-btn:hover {
         transform: translateY(-3px) scale(1.04);
       }
-
       .cskh-mini-pill {
         padding: 4px 10px;
         border-radius: var(--radius-full);
@@ -1109,13 +1004,11 @@
         font-weight: 800;
       }
 
-      /* Feed */
       .feed-list {
         display: flex;
         flex-direction: column;
         gap: 14px;
       }
-
       .post-card {
         background: #ffffff;
         border-radius: var(--radius-md);
@@ -1124,7 +1017,6 @@
         padding: 18px;
         border-left: 6px solid var(--teal);
       }
-
       .post-header {
         display: flex;
         align-items: center;
@@ -1133,13 +1025,11 @@
         margin-bottom: 10px;
         flex-wrap: wrap;
       }
-
       .post-author {
         display: flex;
         align-items: center;
         gap: 12px;
       }
-
       .post-avatar {
         width: 44px;
         height: 44px;
@@ -1152,7 +1042,6 @@
         align-items: center;
         justify-content: center;
       }
-
       .post-class {
         font-family: var(--font-display);
         font-weight: 700;
@@ -1162,14 +1051,12 @@
         font-size: 0.78rem;
         color: var(--text-muted);
       }
-
       .post-type-tag {
         padding: 5px 12px;
         border-radius: var(--radius-full);
         font-size: 0.76rem;
         font-weight: 800;
       }
-
       .type-found {
         background: #ccfbf1;
         color: #0f766e;
@@ -1182,13 +1069,11 @@
         background: #f3e8ff;
         color: #6d28d9;
       }
-
       .post-body {
         font-size: 0.96rem;
         margin-bottom: 12px;
         white-space: pre-wrap;
       }
-
       .post-actions {
         display: flex;
         align-items: center;
@@ -1199,7 +1084,6 @@
         font-weight: 700;
         color: var(--text-muted);
       }
-
       .action-btn {
         position: relative;
         display: inline-flex;
@@ -1209,12 +1093,10 @@
         border-radius: var(--radius-full);
         background: #f8fafc;
       }
-
       .action-btn.liked {
         background: var(--coral-soft);
         color: var(--coral);
       }
-
       .floating-heart {
         position: absolute;
         left: 50%;
@@ -1223,7 +1105,6 @@
         pointer-events: none;
         animation: floatHeart 0.75s ease-out forwards;
       }
-
       .comments-box {
         margin-top: 12px;
         padding-top: 10px;
@@ -1232,7 +1113,6 @@
         flex-direction: column;
         gap: 8px;
       }
-
       .comment-item {
         background: #f8fafc;
         border-radius: 12px;
@@ -1243,12 +1123,10 @@
         justify-content: space-between;
         gap: 8px;
       }
-
       .comment-form {
         display: flex;
         gap: 8px;
       }
-
       .comment-form input {
         flex: 1;
         padding: 8px 14px;
@@ -1257,7 +1135,6 @@
         font-size: 0.86rem;
         outline: none;
       }
-
       .comment-form button {
         padding: 8px 16px;
         border-radius: var(--radius-full);
@@ -1267,7 +1144,6 @@
         font-weight: 800;
       }
 
-      /* QR Grid */
       .qr-toolbar {
         display: flex;
         align-items: center;
@@ -1276,7 +1152,6 @@
         flex-wrap: wrap;
         margin-bottom: 16px;
       }
-
       .admin-creator-box {
         padding: 16px;
         border-radius: var(--radius-md);
@@ -1284,13 +1159,11 @@
         border: 2px solid #ddd6fe;
         margin-bottom: 16px;
       }
-
       .qr-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 14px;
       }
-
       .qr-card {
         border-radius: var(--radius-md);
         background: #ffffff;
@@ -1303,7 +1176,6 @@
         gap: 8px;
         break-inside: avoid;
       }
-
       .qr-card-header {
         width: 100%;
         padding: 7px 10px;
@@ -1312,7 +1184,6 @@
         font-family: var(--font-display);
         font-weight: 800;
       }
-
       .qr-holder {
         width: 126px;
         height: 126px;
@@ -1324,21 +1195,18 @@
         align-items: center;
         justify-content: center;
       }
-
       .qr-holder img,
       .qr-holder canvas,
       .qr-holder svg {
         width: 114px !important;
         height: 114px !important;
       }
-
       .qr-color-label {
         font-size: 0.76rem;
         font-weight: 700;
         color: var(--text-muted);
       }
 
-      /* Modal & Toast */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -1350,7 +1218,6 @@
         padding: 16px;
         z-index: 60;
       }
-
       .modal-card {
         width: 100%;
         max-width: 460px;
@@ -1360,7 +1227,6 @@
         box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
         animation: popIn 0.25s ease forwards;
       }
-
       .toast-container {
         position: fixed;
         bottom: 22px;
@@ -1374,7 +1240,6 @@
         max-width: 420px;
         pointer-events: none;
       }
-
       .toast {
         background: linear-gradient(135deg, var(--teal-dark), var(--sky));
         color: #ffffff;
@@ -1392,7 +1257,6 @@
           grid-template-columns: repeat(2, 1fr);
         }
       }
-
       @media (max-width: 600px) {
         .app-container {
           padding: 14px 12px 86px;
@@ -1519,6 +1383,9 @@
           >
             🛡️ Chế độ thường (Khách / Học sinh)
           </span>
+          <span id="sync-status-pill" class="sync-pill"
+            >🟢 Đang kết nối Realtime...</span
+          >
         </div>
         <div
           style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"
@@ -1545,7 +1412,7 @@
         </div>
       </div>
 
-      <!-- ADMIN DASHBOARD: Hollow Ring Chart + CSKH Queue + 33-Class Manual Lock & Delete Table -->
+      <!-- ADMIN DASHBOARD -->
       <section
         id="admin-ring-stats-panel"
         class="admin-ring-stats-box hidden no-print"
@@ -1610,7 +1477,6 @@
               </span>
               <span id="stat-ring-enough" style="color: #15803d">0</span>
             </div>
-
             <div class="ring-legend-item" style="border-color: #93c5fd">
               <span style="display: inline-flex; align-items: center; gap: 8px">
                 <span class="ring-swatch" style="background: #3b82f6"></span>
@@ -1618,7 +1484,6 @@
               </span>
               <span id="stat-ring-surplus" style="color: #1d4ed8">+0</span>
             </div>
-
             <div class="ring-legend-item" style="border-color: #fde047">
               <span style="display: inline-flex; align-items: center; gap: 8px">
                 <span class="ring-swatch" style="background: #eab308"></span>
@@ -1626,7 +1491,6 @@
               </span>
               <span id="stat-ring-shortage" style="color: #a16207">-0</span>
             </div>
-
             <div class="ring-legend-item" style="border-color: #fca5a5">
               <span style="display: inline-flex; align-items: center; gap: 8px">
                 <span class="ring-swatch" style="background: #ef4444"></span>
@@ -1637,7 +1501,6 @@
           </div>
         </div>
 
-        <!-- Hàng đợi CSKH -->
         <div class="admin-sub-panel">
           <div
             style="
@@ -1653,7 +1516,6 @@
           <div id="admin-cskh-queue" class="cskh-queue-list"></div>
         </div>
 
-        <!-- Bảng quản lý 33 lớp: Admin tự tay Mở/Khóa ô tổng số ghế & Xóa ghế -->
         <div class="admin-sub-panel">
           <div
             style="
@@ -1723,14 +1585,12 @@
       <!-- VIEW 1: THÔNG TIN & BÁO CÁO -->
       <main id="view-home">
         <div class="card animate-pop">
-          <!-- Thanh trạng thái ngang 10B1 -> 12B11 -->
           <div class="block-title" style="margin-bottom: 8px; font-size: 1rem">
             <span>📊</span>
             <span>Tình trạng ghế 33 lớp (10B1 → 12B11)</span>
           </div>
           <div id="linear-status-bar" class="linear-status-bar"></div>
 
-          <!-- Giới thiệu trường em -->
           <div class="school-row" onclick="openSchoolModal()">
             <div class="school-row-left">
               <div class="school-icon"><i class="fa-solid fa-school"></i></div>
@@ -1746,7 +1606,6 @@
 
           <div class="divider"></div>
 
-          <!-- Thông tin tài sản -->
           <div class="block-title">
             <span>🪑</span>
             <span>Thông tin tài sản</span>
@@ -1795,7 +1654,6 @@
 
           <div class="divider"></div>
 
-          <!-- 3 Chức năng báo cáo -->
           <div class="block-title">
             <span>📣</span>
             <span>Các chức năng báo cáo</span>
@@ -1875,7 +1733,6 @@
           ></div>
         </div>
 
-        <!-- Hoạt động mới nhất -->
         <div class="card animate-pop">
           <div
             style="
@@ -2218,7 +2075,7 @@
         >
           Hệ thống <strong>SCHOOLLINK</strong> kết nối 33 lớp (10B1–10B11,
           11B1–11B11, 12B1–12B11) giúp học sinh chủ động chia sẻ thông tin
-          dư/thiếu ghế, báo hỏng và kiểm kê tài sản lớp học.
+          dư/thiếu ghế, báo hỏng và kiểm kê tài sản lớp học theo thời gian thực.
         </p>
         <div
           style="
@@ -2234,11 +2091,12 @@
             <strong>📍 Trường THPT Bảo Lộc Cơ sở 2:</strong>
             <a
               href="https://thptbaoloc.edu.vn/"
-              target="_self"
+              target="_blank"
+              rel="noopener"
               style="text-decoration: none; color: red"
             >
-              Giới thiệu về trường bảo lộc</a
-            >
+              Giới thiệu về trường Bảo Lộc
+            </a>
           </div>
         </div>
         <button
@@ -2336,6 +2194,34 @@
     <div id="toast-container" class="toast-container no-print"></div>
 
     <script>
+      /* ==========================================================================
+         0. CẤU HÌNH FIREBASE REALTIME DATABASE
+         ========================================================================== */
+      const firebaseConfig = {
+        apiKey: "AIzaSyB2DrcUrHNFipmMsHIml8CNveh_-e2AqGY",
+        authDomain: "schoollink-baoloc.firebaseapp.com",
+        databaseURL:
+          "https://schoollink-baoloc-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "schoollink-baoloc",
+        storageBucket: "schoollink-baoloc.firebasestorage.app",
+        messagingSenderId: "1027121959053",
+        appId: "1:1027121959053:web:f6e1efc7a4894fc252d2c4",
+        measurementId: "G-MTTN9P9XHZ",
+      };
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      const db = firebase.database();
+
+      // Trạng thái dùng chung được đồng bộ realtime từ Firebase
+      let dbPosts = [];
+      let dbInventory = {};
+      let dbLocks = {};
+      let dbCskhQueue = [];
+      let dbCustomQrs = [];
+      let dbAdminPass = "admin123";
+
       /* ==========================================================================
          1. BẢNG 33 MÀU ĐỐI LẬP / TƯƠNG PHẢN CAO CHO 33 LỚP
          ========================================================================== */
@@ -2487,13 +2373,8 @@
         },
       ];
 
-      const STORAGE_KEY = "schoollink_posts_v3";
-      const INVENTORY_DATA_KEY = "schoollink_class_inventory_v3";
-      const INVENTORY_LOCK_KEY = "schoollink_inventory_locked_v3";
-      const ADMIN_PASS_KEY = "schoollink_admin_pass_v1";
-      const CUSTOM_QR_KEY = "schoollink_custom_qr_v1";
-      const CSKH_QUEUE_KEY = "schoollink_cskh_queue_v2";
       const SPAM_KEY = "schoollink_spam_state_v1";
+      const LIKED_KEY = "schoollink_liked_posts_v1";
       const SPAM_MAX_MESSAGES = 3;
       const SPAM_WINDOW_MS = 15000;
       const SPAM_COOLDOWN_MS = 20000;
@@ -2506,229 +2387,93 @@
       let isAdminLoggedIn = false;
 
       /* ==========================================================================
-         2. STORAGE HELPERS
+         2. LẮNG NGHE REALTIME TỪ FIREBASE
          ========================================================================== */
-      function getAdminPassword() {
-        try {
-          return localStorage.getItem(ADMIN_PASS_KEY) || "admin123";
-        } catch (e) {
-          return "admin123";
-        }
-      }
-
-      function getPosts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed;
+      function initRealtimeListeners() {
+        const pill = document.getElementById("sync-status-pill");
+        db.ref(".info/connected").on("value", (snap) => {
+          if (!pill) return;
+          if (snap.val() === true) {
+            pill.textContent = "🟢 Đồng bộ Realtime";
+            pill.classList.remove("offline");
+          } else {
+            pill.textContent = "🔴 Mất kết nối mạng";
+            pill.classList.add("offline");
           }
-        } catch (e) {}
-        const seed = [
-          {
-            id: "seed-1",
-            className: "12B1",
-            type: "found",
-            content: "Lớp tôi đang dư 1 ghế, ai thiếu đến lớp 12B1 lấy nhé!",
-            time: "5 phút trước",
-            likes: 4,
-            liked: false,
-            comments: [
-              {
-                author: "11B2",
-                text: "Cảm ơn lớp 12B1 nhé, bên mình qua nhận ạ!",
-              },
-            ],
-          },
-          {
-            id: "seed-2",
-            className: "10B4",
-            type: "inventory",
-            content: "Kiểm kê tài sản: Hiện tại có 42 ghế (Tình trạng: Đủ).",
-            time: "30 phút trước",
-            likes: 2,
-            liked: false,
-            comments: [],
-          },
-        ];
-        savePosts(seed);
-        return seed;
-      }
-
-      function savePosts(posts) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-        } catch (e) {}
-      }
-
-      function getClassInventoryMap() {
-        try {
-          const raw = localStorage.getItem(INVENTORY_DATA_KEY);
-          if (raw) return JSON.parse(raw) || {};
-        } catch (e) {}
-        const seed = {
-          "10B4": {
-            total: 42,
-            state: "Đủ",
-            delta: 0,
-            note: "",
-            updatedAt: "30 phút trước",
-          },
-          "12B1": {
-            total: 43,
-            state: "Dư",
-            delta: 1,
-            note: "Lớp tôi đang dư 1 ghế",
-            updatedAt: "5 phút trước",
-          },
-        };
-        saveClassInventoryMap(seed);
-        return seed;
-      }
-
-      function saveClassInventoryMap(map) {
-        try {
-          localStorage.setItem(INVENTORY_DATA_KEY, JSON.stringify(map));
-        } catch (e) {}
-      }
-
-      function getLockedClasses() {
-        try {
-          const raw = localStorage.getItem(INVENTORY_LOCK_KEY);
-          const parsed = raw ? JSON.parse(raw) : {};
-          return parsed && typeof parsed === "object" ? parsed : {};
-        } catch (e) {
-          return {};
-        }
-      }
-
-      function saveLockedClasses(map) {
-        try {
-          localStorage.setItem(INVENTORY_LOCK_KEY, JSON.stringify(map));
-        } catch (e) {}
-      }
-
-      function markClassInventoryLocked(className) {
-        const locked = getLockedClasses();
-        locked[className] = {
-          lockedAt: new Date().toLocaleTimeString("vi-VN", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
-        };
-        saveLockedClasses(locked);
-      }
-
-      function getCskhQueue() {
-        try {
-          const raw = localStorage.getItem(CSKH_QUEUE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveCskhQueue(list) {
-        try {
-          localStorage.setItem(CSKH_QUEUE_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-
-      function openCskhModal(prefillText = "") {
-        const input = document.getElementById("cskh-message-input");
-        if (input) {
-          input.value =
-            prefillText ||
-            `Xin chào CSKH / Admin, lớp ${currentClass} cần hỗ trợ mở khóa ô tổng số ghế hoặc mã QR.`;
-        }
-        document.getElementById("cskh-modal").classList.remove("hidden");
-      }
-
-      function closeCskhModal() {
-        document.getElementById("cskh-modal").classList.add("hidden");
-      }
-
-      function submitCskhRequest(event) {
-        event.preventDefault();
-        const input = document.getElementById("cskh-message-input");
-        const msg = input ? input.value.trim() : "";
-        if (!msg) return;
-        const queue = getCskhQueue();
-        queue.unshift({
-          id: `cskh-${Date.now()}`,
-          className: currentClass,
-          message: msg,
-          time: new Date().toLocaleTimeString("vi-VN", {
-            hour: "2-digit",
-            minute: "2-digit",
-          }),
         });
-        saveCskhQueue(queue);
-        closeCskhModal();
-        renderAdminRingStats();
-        showToast(
-          `Đã gửi tin nhắn CSKH cho lớp ${currentClass}! Admin sẽ hỗ trợ bạn sớm.`,
-        );
+
+        db.ref("schoollink/posts").on("value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            dbPosts = Object.keys(val)
+              .map((key) => ({ ...val[key], id: key }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          } else {
+            dbPosts = [];
+          }
+          renderFeed();
+        });
+
+        db.ref("schoollink/inventory").on("value", (snap) => {
+          dbInventory = snap.val() || {};
+          renderLinearStatusBar();
+          renderAdminRingStats();
+        });
+
+        db.ref("schoollink/locks").on("value", (snap) => {
+          dbLocks = snap.val() || {};
+          if (selectedReportType === "inventory") {
+            selectReportType("inventory");
+          }
+          renderAdminRingStats();
+        });
+
+        db.ref("schoollink/cskh").on("value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            dbCskhQueue = Object.keys(val)
+              .map((key) => ({ ...val[key], id: key }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          } else {
+            dbCskhQueue = [];
+          }
+          renderAdminRingStats();
+        });
+
+        db.ref("schoollink/customQrs").on("value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            dbCustomQrs = Object.keys(val)
+              .map((key) => ({ ...val[key], id: key }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          } else {
+            dbCustomQrs = [];
+          }
+          renderQrGrid();
+        });
+
+        db.ref("schoollink/config/adminPass").on("value", (snap) => {
+          if (snap.exists() && snap.val()) {
+            dbAdminPass = String(snap.val());
+          }
+        });
       }
 
-      function formatStatusBadge(inv) {
-        if (!inv) return { short: "—", full: "Chưa kiểm kê", cls: "st-none" };
-        const d = Math.max(0, parseInt(inv.delta, 10) || 0);
-        if (inv.state === "Dư") {
-          return { short: `+${d}`, full: `Dư +${d} ghế`, cls: "st-surplus" };
-        }
-        if (inv.state === "Thiếu") {
-          return {
-            short: `-${d}`,
-            full: `Thiếu -${d} ghế`,
-            cls: "st-shortage",
-          };
-        }
-        if (inv.state === "Hư") {
-          return { short: `Hư ${d}`, full: `Hư ${d} ghế`, cls: "st-broken" };
-        }
-        return { short: "Đủ", full: "Đủ ghế", cls: "st-enough" };
-      }
-
-      function renderLinearStatusBar() {
-        const bar = document.getElementById("linear-status-bar");
-        if (!bar) return;
-        const invMap = getClassInventoryMap();
-        bar.innerHTML = CLASSES_DATA.map((cls) => {
-          const inv = invMap[cls.name];
-          const meta = formatStatusBadge(inv);
-          const tip = inv
-            ? `${cls.name}: ${inv.total} ghế • ${meta.full}${inv.note ? ` • ${inv.note}` : ""}`
-            : `${cls.name}: Chưa kiểm kê`;
-          const activeCls = cls.name === currentClass ? "active-class" : "";
-          return `
-            <button
-              type="button"
-              class="status-pill-item ${meta.cls} ${activeCls}"
-              title="${escapeHtml(tip)}"
-              onclick="selectClass('${cls.name}')"
-            >
-              <div class="status-pill-name">${cls.name}</div>
-              <div class="status-pill-delta">${escapeHtml(meta.short)}</div>
-            </button>
-          `;
-        }).join("");
-      }
-
-      function getCustomQrs() {
+      /* ==========================================================================
+         3. LOCAL HELPERS (LIKE CÁ NHÂN, ANTI-SPAM, FORMAT)
+         ========================================================================== */
+      function getLikedPostIds() {
         try {
-          const raw = localStorage.getItem(CUSTOM_QR_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          const raw = localStorage.getItem(LIKED_KEY);
+          return raw ? JSON.parse(raw) : [];
         } catch (e) {
           return [];
         }
       }
 
-      function saveCustomQrs(list) {
+      function saveLikedPostIds(ids) {
         try {
-          localStorage.setItem(CUSTOM_QR_KEY, JSON.stringify(list));
+          localStorage.setItem(LIKED_KEY, JSON.stringify(ids));
         } catch (e) {}
       }
 
@@ -2752,20 +2497,94 @@
           .replace(/'/g, "&#39;");
       }
 
+      function formatStatusBadge(inv) {
+        if (!inv) return { short: "—", full: "Chưa kiểm kê", cls: "st-none" };
+        const d = Math.max(0, parseInt(inv.delta, 10) || 0);
+        if (inv.state === "Dư")
+          return { short: `+${d}`, full: `Dư +${d} ghế`, cls: "st-surplus" };
+        if (inv.state === "Thiếu")
+          return {
+            short: `-${d}`,
+            full: `Thiếu -${d} ghế`,
+            cls: "st-shortage",
+          };
+        if (inv.state === "Hư")
+          return { short: `Hư ${d}`, full: `Hư ${d} ghế`, cls: "st-broken" };
+        return { short: "Đủ", full: "Đủ ghế", cls: "st-enough" };
+      }
+
+      function renderLinearStatusBar() {
+        const bar = document.getElementById("linear-status-bar");
+        if (!bar) return;
+        bar.innerHTML = CLASSES_DATA.map((cls) => {
+          const inv = dbInventory[cls.name];
+          const meta = formatStatusBadge(inv);
+          const tip = inv
+            ? `${cls.name}: ${inv.total} ghế • ${meta.full}${inv.note ? ` • ${inv.note}` : ""}`
+            : `${cls.name}: Chưa kiểm kê`;
+          const activeCls = cls.name === currentClass ? "active-class" : "";
+          return `
+            <button type="button" class="status-pill-item ${meta.cls} ${activeCls}" title="${escapeHtml(tip)}" onclick="selectClass('${cls.name}')">
+              <div class="status-pill-name">${cls.name}</div>
+              <div class="status-pill-delta">${escapeHtml(meta.short)}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
       /* ==========================================================================
-         3. ADMIN PANEL: HOLLOW RING CHART + CSKH QUEUE + 33-CLASS TABLE
+         4. CSKH MODAL
+         ========================================================================== */
+      function openCskhModal(prefillText = "") {
+        const input = document.getElementById("cskh-message-input");
+        if (input) {
+          input.value =
+            prefillText ||
+            `Xin chào CSKH / Admin, lớp ${currentClass} cần hỗ trợ mở khóa ô tổng số ghế hoặc mã QR.`;
+        }
+        document.getElementById("cskh-modal").classList.remove("hidden");
+      }
+
+      function closeCskhModal() {
+        document.getElementById("cskh-modal").classList.add("hidden");
+      }
+
+      function submitCskhRequest(event) {
+        event.preventDefault();
+        const input = document.getElementById("cskh-message-input");
+        const msg = input ? input.value.trim() : "";
+        if (!msg) return;
+
+        const now = Date.now();
+        db.ref("schoollink/cskh").push({
+          className: currentClass,
+          message: msg,
+          time: new Date(now).toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          createdAt: now,
+        });
+
+        closeCskhModal();
+        showToast(
+          `Đã gửi tin nhắn CSKH cho lớp ${currentClass}! Admin sẽ hỗ trợ bạn sớm.`,
+        );
+      }
+
+      /* ==========================================================================
+         5. ADMIN PANEL: HOLLOW RING CHART + CSKH QUEUE + 33-CLASS TABLE
          ========================================================================== */
       function computeChairStatsFromInventory() {
-        const invMap = getClassInventoryMap();
-        let totalSeats = 0;
-        let reportedClasses = 0;
-        let enoughClasses = 0;
-        let surplusSeats = 0;
-        let shortageSeats = 0;
-        let brokenSeats = 0;
+        let totalSeats = 0,
+          reportedClasses = 0,
+          enoughClasses = 0,
+          surplusSeats = 0,
+          shortageSeats = 0,
+          brokenSeats = 0;
 
         CLASSES_DATA.forEach((cls) => {
-          const inv = invMap[cls.name];
+          const inv = dbInventory[cls.name];
           if (!inv) return;
           reportedClasses++;
           totalSeats += Math.max(0, parseInt(inv.total, 10) || 0);
@@ -2789,7 +2608,6 @@
       function renderAdminRingStats() {
         const panel = document.getElementById("admin-ring-stats-panel");
         if (!panel) return;
-
         if (!isAdminLoggedIn) {
           panel.classList.add("hidden");
           return;
@@ -2830,13 +2648,7 @@
             const stop1 = degEnough.toFixed(2);
             const stop2 = (degEnough + degSurplus).toFixed(2);
             const stop3 = (degEnough + degSurplus + degShortage).toFixed(2);
-
-            ringEl.style.background = `conic-gradient(
-              #22c55e 0deg ${stop1}deg,
-              #3b82f6 ${stop1}deg ${stop2}deg,
-              #eab308 ${stop2}deg ${stop3}deg,
-              #ef4444 ${stop3}deg 360deg
-            )`;
+            ringEl.style.background = `conic-gradient(#22c55e 0deg ${stop1}deg, #3b82f6 ${stop1}deg ${stop2}deg, #eab308 ${stop2}deg ${stop3}deg, #ef4444 ${stop3}deg 360deg)`;
           }
         }
 
@@ -2848,16 +2660,14 @@
         const container = document.getElementById("admin-cskh-queue");
         const countEl = document.getElementById("cskh-queue-count");
         if (!container || !countEl) return;
+        countEl.textContent = `${dbCskhQueue.length}`;
 
-        const queue = getCskhQueue();
-        countEl.textContent = `${queue.length}`;
-
-        if (queue.length === 0) {
+        if (dbCskhQueue.length === 0) {
           container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.86rem; padding:12px;">Không có yêu cầu CSKH nào đang chờ 🎉</div>`;
           return;
         }
 
-        container.innerHTML = queue
+        container.innerHTML = dbCskhQueue
           .map(
             (req) => `
           <div class="cskh-req-card">
@@ -2865,25 +2675,13 @@
               <div style="font-weight:800; color:#0369a1; font-size:0.9rem;">
                 Lớp ${escapeHtml(req.className)} <span style="font-weight:600; color:var(--text-muted); font-size:0.78rem;">• ${escapeHtml(req.time)}</span>
               </div>
-              <div style="font-size:0.86rem; color:var(--text-main); margin-top:2px;">
-                "${escapeHtml(req.message)}"
-              </div>
+              <div style="font-size:0.86rem; color:var(--text-main); margin-top:2px;">"${escapeHtml(req.message)}"</div>
             </div>
             <div class="cskh-req-actions">
-              <button
-                type="button"
-                class="btn btn-teal"
-                style="padding:6px 12px; font-size:0.78rem;"
-                onclick="resolveCskhRequest('${req.id}', true, '${escapeHtml(req.className)}')"
-              >
+              <button type="button" class="btn btn-teal" style="padding:6px 12px; font-size:0.78rem;" onclick="resolveCskhRequest('${req.id}', true, '${escapeHtml(req.className)}')">
                 <i class="fa-solid fa-unlock"></i> Mở khóa & Xong
               </button>
-              <button
-                type="button"
-                class="btn btn-soft"
-                style="padding:6px 12px; font-size:0.78rem;"
-                onclick="resolveCskhRequest('${req.id}', false, '${escapeHtml(req.className)}')"
-              >
+              <button type="button" class="btn btn-soft" style="padding:6px 12px; font-size:0.78rem;" onclick="resolveCskhRequest('${req.id}', false, '${escapeHtml(req.className)}')">
                 <i class="fa-solid fa-check"></i> Phản hồi / Xong
               </button>
             </div>
@@ -2895,36 +2693,25 @@
 
       function resolveCskhRequest(reqId, shouldUnlock, className) {
         if (!isAdminLoggedIn) return;
-        const nextQueue = getCskhQueue().filter((r) => r.id !== reqId);
-        saveCskhQueue(nextQueue);
-
+        db.ref(`schoollink/cskh/${reqId}`).remove();
         if (shouldUnlock && className) {
-          const locked = getLockedClasses();
-          delete locked[className];
-          saveLockedClasses(locked);
+          db.ref(`schoollink/locks/${className}`).remove();
           showToast(
             `Đã mở khóa ô số ghế lớp ${className} và xóa yêu cầu CSKH!`,
           );
         } else {
           showToast(`Đã phản hồi & xóa yêu cầu CSKH của lớp ${className}!`);
         }
-
-        if (selectedReportType === "inventory") {
-          selectReportType("inventory");
-        }
-        renderAdminRingStats();
       }
 
       function renderAdminClassTable() {
         const tbody = document.getElementById("admin-class-table-body");
         if (!tbody) return;
-        const invMap = getClassInventoryMap();
-        const lockedMap = getLockedClasses();
 
         tbody.innerHTML = CLASSES_DATA.map((cls) => {
-          const data = invMap[cls.name];
+          const data = dbInventory[cls.name];
           const meta = formatStatusBadge(data);
-          const isLocked = Boolean(lockedMap[cls.name]);
+          const isLocked = Boolean(dbLocks[cls.name]);
           return `
             <tr>
               <td><strong style="color:${cls.color};">${cls.name}</strong></td>
@@ -2943,11 +2730,7 @@
               </td>
               <td>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <button
-                    type="button"
-                    class="toggle-lock-btn ${isLocked ? "is-locked" : "is-open"}"
-                    onclick="toggleClassInventoryLock('${cls.name}')"
-                  >
+                  <button type="button" class="toggle-lock-btn ${isLocked ? "is-locked" : "is-open"}" onclick="toggleClassInventoryLock('${cls.name}')">
                     <i class="fa-solid fa-${isLocked ? "lock-open" : "lock"}"></i>
                     <span>${isLocked ? "Mở ô số ghế" : "Khóa ô số ghế"}</span>
                   </button>
@@ -2970,31 +2753,24 @@
 
       function toggleClassInventoryLock(className) {
         if (!isAdminLoggedIn) return;
-        const locked = getLockedClasses();
-        if (locked[className]) {
-          delete locked[className];
+        if (dbLocks[className]) {
+          db.ref(`schoollink/locks/${className}`).remove();
           showToast(`Admin đã MỞ khóa ô số ghế cho lớp ${className}!`);
         } else {
-          locked[className] = {
+          db.ref(`schoollink/locks/${className}`).set({
             lockedAt: new Date().toLocaleTimeString("vi-VN", {
               hour: "2-digit",
               minute: "2-digit",
             }),
             byAdmin: true,
-          };
+          });
           showToast(`Admin đã KHÓA ô số ghế của lớp ${className}!`);
         }
-        saveLockedClasses(locked);
-        if (selectedReportType === "inventory" && currentClass === className) {
-          selectReportType("inventory");
-        }
-        renderAdminClassTable();
       }
 
       function deleteClassInventoryByAdmin(className) {
         if (!isAdminLoggedIn) return;
-        const invMap = getClassInventoryMap();
-        if (!invMap[className]) {
+        if (!dbInventory[className]) {
           showToast(`Lớp ${className} hiện chưa có dữ liệu ghế để xóa.`);
           return;
         }
@@ -3002,23 +2778,11 @@
           !confirm(
             `Bạn có chắc muốn xóa dữ liệu ghế của lớp ${className} không?`,
           )
-        ) {
+        )
           return;
-        }
-        delete invMap[className];
-        saveClassInventoryMap(invMap);
 
-        const locked = getLockedClasses();
-        if (locked[className]) {
-          delete locked[className];
-          saveLockedClasses(locked);
-        }
-
-        if (selectedReportType === "inventory" && currentClass === className) {
-          selectReportType("inventory");
-        }
-        renderLinearStatusBar();
-        renderAdminRingStats();
+        db.ref(`schoollink/inventory/${className}`).remove();
+        db.ref(`schoollink/locks/${className}`).remove();
         showToast(`Admin đã xóa dữ liệu ghế của lớp ${className}!`);
       }
 
@@ -3028,23 +2792,18 @@
           !confirm(
             "Bạn có chắc muốn xóa toàn bộ dữ liệu ghế của cả 33 lớp không?",
           )
-        ) {
+        )
           return;
-        }
-        saveClassInventoryMap({});
-        saveLockedClasses({});
-        if (selectedReportType === "inventory") {
-          selectReportType("inventory");
-        }
-        renderLinearStatusBar();
-        renderAdminRingStats();
+
+        db.ref("schoollink/inventory").remove();
+        db.ref("schoollink/locks").remove();
         showToast("Admin đã xóa dữ liệu ghế của cả 33 lớp!");
       }
 
       function setAllClassesLock(shouldLock) {
         if (!isAdminLoggedIn) return;
         if (!shouldLock) {
-          saveLockedClasses({});
+          db.ref("schoollink/locks").remove();
           showToast("Admin đã MỞ khóa ô số ghế cho toàn bộ 33 lớp!");
         } else {
           const allLocked = {};
@@ -3055,13 +2814,9 @@
           CLASSES_DATA.forEach((cls) => {
             allLocked[cls.name] = { lockedAt: nowStr, byAdmin: true };
           });
-          saveLockedClasses(allLocked);
+          db.ref("schoollink/locks").set(allLocked);
           showToast("Admin đã KHÓA ô số ghế cho toàn bộ 33 lớp!");
         }
-        if (selectedReportType === "inventory") {
-          selectReportType("inventory");
-        }
-        renderAdminClassTable();
       }
 
       function syncAdminUi() {
@@ -3114,7 +2869,7 @@
         const entered = document
           .getElementById("admin-pass-input")
           .value.trim();
-        if (entered === getAdminPassword()) {
+        if (entered === dbAdminPass) {
           isAdminLoggedIn = true;
           closeAdminLoginModal();
           showToast("Đăng nhập Admin thành công! 👑");
@@ -3133,10 +2888,8 @@
           showToast("Mật khẩu Admin mới cần ít nhất 4 ký tự.");
           return;
         }
-        try {
-          localStorage.setItem(ADMIN_PASS_KEY, trimmed);
-          showToast("Đã cập nhật mật khẩu Admin mới!");
-        } catch (e) {}
+        db.ref("schoollink/config/adminPass").set(trimmed);
+        showToast("Đã cập nhật mật khẩu Admin mới trên toàn hệ thống!");
       }
 
       /* ==========================================================================
@@ -3275,11 +3028,8 @@
           if (el) el.classList.toggle("active", key === tabName);
         });
 
-        if (tabName === "feed") {
-          renderFeed();
-        } else if (tabName === "qr") {
-          renderQrGrid();
-        }
+        if (tabName === "feed") renderFeed();
+        else if (tabName === "qr") renderQrGrid();
       }
 
       function selectClass(className) {
@@ -3305,9 +3055,7 @@
           boxEl.style.background = `${info.color}14`;
         }
 
-        if (selectedReportType) {
-          selectReportType(selectedReportType);
-        }
+        if (selectedReportType) selectReportType(selectedReportType);
         renderLinearStatusBar();
         renderFeed();
         startCooldownTicker();
@@ -3316,11 +3064,10 @@
       function adjustInventoryDelta(step) {
         const el = document.getElementById("inv-delta");
         if (!el) return;
-        const nextVal = Math.max(
+        el.value = Math.max(
           1,
           Math.min(50, (parseInt(el.value, 10) || 1) + step),
         );
-        el.value = nextVal;
         syncInventoryPreview();
       }
 
@@ -3347,21 +3094,17 @@
       }
 
       function getQuickTemplateText(type) {
-        if (type === "found") {
+        if (type === "found")
           return `Lớp tôi đang dư 1 ghế, ai thiếu đến lớp ${currentClass} lấy nhé!`;
-        }
-        if (type === "damage") {
+        if (type === "damage")
           return `Để ở cuối lớp ${currentClass}, nhờ thầy cô hoặc bộ phận cơ sở vật chất hỗ trợ sửa ạ.`;
-        }
         if (type === "inventory") {
-          const countEl = document.getElementById("inv-count");
-          const stateEl = document.getElementById("inv-state");
-          const deltaEl = document.getElementById("inv-delta");
-          const count = countEl ? countEl.value : "42";
-          const state = stateEl ? stateEl.value : "Đủ";
-          const delta = deltaEl
-            ? Math.max(1, parseInt(deltaEl.value, 10) || 1)
-            : 1;
+          const count = document.getElementById("inv-count")?.value || "42";
+          const state = document.getElementById("inv-state")?.value || "Đủ";
+          const delta = Math.max(
+            1,
+            parseInt(document.getElementById("inv-delta")?.value, 10) || 1,
+          );
           const detail =
             state === "Dư"
               ? `Dư +${delta} ghế`
@@ -3435,11 +3178,9 @@
         } else if (type === "inventory") {
           panel.style.borderColor = "var(--lavender)";
           panel.style.background = "var(--lavender-soft)";
-          const lockedMap = getLockedClasses();
-          const invMap = getClassInventoryMap();
-          const currentInv = invMap[currentClass] || null;
+          const currentInv = dbInventory[currentClass] || null;
           const isCountLocked =
-            Boolean(lockedMap[currentClass]) && !isAdminLoggedIn;
+            Boolean(dbLocks[currentClass]) && !isAdminLoggedIn;
           const initialTotal = currentInv ? currentInv.total : 42;
           const initialState = currentInv ? currentInv.state : "Đủ";
           const initialDelta =
@@ -3453,12 +3194,7 @@
                   ? `
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#fffbeb; border:1.5px solid #fcd34d; padding:10px 12px; border-radius:12px; margin-bottom:12px; font-size:0.82rem; font-weight:700; color:#92400e;">
                   <span>🔒 Ô <strong>Tổng số ghế</strong> đã khóa sau lần nhập đầu. Bạn vẫn cập nhật được <strong>Dư / Thiếu / Hư / Đủ</strong> và <strong>Ghi chú</strong> bình thường!</span>
-                  <button
-                    type="button"
-                    class="btn btn-teal"
-                    style="padding:5px 10px; font-size:0.76rem;"
-                    onclick="openCskhModal('Lớp ${currentClass} muốn nhờ CSKH / Admin mở khóa lại ô tổng số ghế (${initialTotal} ghế).')"
-                  >
+                  <button type="button" class="btn btn-teal" style="padding:5px 10px; font-size:0.76rem;" onclick="openCskhModal('Lớp ${currentClass} muốn nhờ CSKH / Admin mở khóa lại ô tổng số ghế (${initialTotal} ghế).')">
                     Nhắn CSKH mở khóa số ghế
                   </button>
                 </div>
@@ -3475,18 +3211,7 @@
                     <span>Tổng số ghế (Lớp ${currentClass}):</span>
                     ${isCountLocked ? '<span class="count-locked-badge">🔒 Đã khóa</span>' : ""}
                   </label>
-                  <input
-                    id="inv-count"
-                    type="number"
-                    min="0"
-                    max="100"
-                    value="${initialTotal}"
-                    required
-                    ${isCountLocked ? "disabled" : ""}
-                    class="form-input"
-                    style="${isCountLocked ? "background:#f1f5f9; color:#64748b; cursor:not-allowed;" : ""}"
-                    oninput="syncInventoryPreview()"
-                  />
+                  <input id="inv-count" type="number" min="0" max="100" value="${initialTotal}" required ${isCountLocked ? "disabled" : ""} class="form-input" style="${isCountLocked ? "background:#f1f5f9; color:#64748b; cursor:not-allowed;" : ""}" oninput="syncInventoryPreview()" />
                 </div>
                 <div>
                   <label for="inv-state" class="form-label">Tình trạng hiện tại:</label>
@@ -3505,35 +3230,16 @@
                 </div>
                 <div class="delta-stepper-row">
                   <button type="button" class="delta-step-btn" onclick="adjustInventoryDelta(-1)">−</button>
-                  <input
-                    id="inv-delta"
-                    type="number"
-                    min="1"
-                    max="50"
-                    value="${initialDelta}"
-                    class="delta-step-input"
-                    oninput="syncInventoryPreview()"
-                  />
+                  <input id="inv-delta" type="number" min="1" max="50" value="${initialDelta}" class="delta-step-input" oninput="syncInventoryPreview()" />
                   <button type="button" class="delta-step-btn" onclick="adjustInventoryDelta(1)">+</button>
                 </div>
               </div>
 
               <div class="quick-fill-row">
-                <label for="inv-note" class="form-label" style="margin-bottom:0;">
-                  📝 Ghi chú kiểm kê thêm (Lớp ${currentClass}):
-                </label>
-                <button type="button" class="quick-fill-btn" onclick="fillQuickTemplate('inventory')">
-                  ✨ Điền nhanh câu mẫu
-                </button>
+                <label for="inv-note" class="form-label" style="margin-bottom:0;">📝 Ghi chú kiểm kê thêm (Lớp ${currentClass}):</label>
+                <button type="button" class="quick-fill-btn" onclick="fillQuickTemplate('inventory')">✨ Điền nhanh câu mẫu</button>
               </div>
-              <input
-                id="inv-note"
-                type="text"
-                class="form-input"
-                value="${escapeHtml(initialNote)}"
-                placeholder="Ghi chú thêm cho lớp ${currentClass} (VD: 1 ghế bị gãy)..."
-                oninput="this.dataset.userEdited = this.value.trim() ? '1' : ''; syncInventoryPreview();"
-              />
+              <input id="inv-note" type="text" class="form-input" value="${escapeHtml(initialNote)}" placeholder="Ghi chú thêm cho lớp ${currentClass} (VD: 1 ghế bị gãy)..." oninput="syncInventoryPreview();" />
 
               <div style="background:#ffffff; border:1.5px solid #ddd6fe; border-radius:14px; padding:12px 14px; margin-bottom:16px; font-size:0.88rem; color:#5b21b6; font-weight:700;">
                 <span>👀 Xem trước nội dung đăng: </span>
@@ -3555,6 +3261,11 @@
         event.preventDefault();
         if (!checkSpamAllowed()) return;
         let content = "";
+        const now = Date.now();
+        const timeStr = new Date(now).toLocaleTimeString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
 
         if (type === "found") {
           content = document.getElementById("found-note").value.trim();
@@ -3563,33 +3274,33 @@
           const note = document.getElementById("damage-note").value.trim();
           content = `Tình trạng: ${status}. Ghi chú: ${note}`;
         } else if (type === "inventory") {
-          const countInput = document.getElementById("inv-count");
-          const stateInput = document.getElementById("inv-state");
-          const deltaInput = document.getElementById("inv-delta");
-          const noteInput = document.getElementById("inv-note");
-
-          const invMap = getClassInventoryMap();
-          const lockedMap = getLockedClasses();
-          const existingInv = invMap[currentClass];
+          const existingInv = dbInventory[currentClass];
           const isCountLocked =
-            Boolean(lockedMap[currentClass]) && !isAdminLoggedIn;
+            Boolean(dbLocks[currentClass]) && !isAdminLoggedIn;
 
           const count =
             isCountLocked && existingInv
               ? existingInv.total
               : Math.max(
                   0,
-                  parseInt(countInput ? countInput.value : "0", 10) || 0,
+                  parseInt(
+                    document.getElementById("inv-count")?.value || "0",
+                    10,
+                  ) || 0,
                 );
-          const state = stateInput ? stateInput.value : "Đủ";
+          const state = document.getElementById("inv-state")?.value || "Đủ";
           const delta =
             state === "Đủ"
               ? 0
               : Math.max(
                   1,
-                  parseInt(deltaInput ? deltaInput.value : "1", 10) || 1,
+                  parseInt(
+                    document.getElementById("inv-delta")?.value || "1",
+                    10,
+                  ) || 1,
                 );
-          const extraNote = noteInput ? noteInput.value.trim() : "";
+          const extraNote =
+            document.getElementById("inv-note")?.value.trim() || "";
 
           const stateText =
             state === "Dư"
@@ -3600,40 +3311,32 @@
                   ? `Hư ${delta} ghế`
                   : "Đủ";
 
-          invMap[currentClass] = {
+          db.ref(`schoollink/inventory/${currentClass}`).set({
             total: count,
             state,
             delta,
             note: extraNote,
-            updatedAt: new Date().toLocaleTimeString("vi-VN", {
-              hour: "2-digit",
-              minute: "2-digit",
-            }),
-          };
-          saveClassInventoryMap(invMap);
-          markClassInventoryLocked(currentClass);
+            updatedAt: timeStr,
+          });
+          db.ref(`schoollink/locks/${currentClass}`).set({ lockedAt: timeStr });
 
           content = `Kiểm kê tài sản: Tổng ${count} ghế (Tình trạng: ${stateText}).${extraNote ? ` Ghi chú: ${extraNote}` : ""}`;
         }
 
         if (!content) return;
 
-        const posts = getPosts();
-        posts.unshift({
-          id: `p-${Date.now()}`,
+        db.ref("schoollink/posts").push({
           className: currentClass,
           type,
           content,
-          time: "Vừa xong",
+          time: timeStr,
+          createdAt: now,
           likes: 0,
-          liked: false,
-          comments: [],
         });
 
-        savePosts(posts);
         recordSpamAction();
         fireConfetti();
-        showToast("Đã đăng thông báo lên bảng tin SCHOOLLINK! 🎉");
+        showToast("Đã đồng bộ thông báo lên toàn trường! 🎉");
         document
           .getElementById("report-form-container")
           .classList.add("hidden");
@@ -3641,13 +3344,10 @@
           document.getElementById(`opt-${t}`).classList.remove("selected");
         });
         selectedReportType = null;
-        renderLinearStatusBar();
-        renderAdminRingStats();
-        renderFeed();
       }
 
       /* ==========================================================================
-         8. FEED & MODERATION
+         8. FEED & MODERATION (REALTIME)
          ========================================================================== */
       function setFeedFilter(filter, btnEl) {
         currentFeedFilter = filter;
@@ -3660,19 +3360,13 @@
 
       function deletePostByAdmin(postId) {
         if (!isAdminLoggedIn) return;
-        savePosts(getPosts().filter((p) => p.id !== postId));
-        renderFeed();
+        db.ref(`schoollink/posts/${postId}`).remove();
         showToast("Admin đã xóa bài đăng.");
       }
 
-      function deleteCommentByAdmin(postId, idx) {
+      function deleteCommentByAdmin(postId, commentId) {
         if (!isAdminLoggedIn) return;
-        const posts = getPosts();
-        const post = posts.find((p) => p.id === postId);
-        if (!post || !post.comments) return;
-        post.comments.splice(idx, 1);
-        savePosts(posts);
-        renderFeed();
+        db.ref(`schoollink/posts/${postId}/comments/${commentId}`).remove();
         showToast("Admin đã xóa bình luận.");
       }
 
@@ -3685,12 +3379,20 @@
               ? { label: "🛠️ Hư hỏng", cls: "type-damage" }
               : { label: "📋 Kiểm kê", cls: "type-inventory" };
 
-        const commentsHtml = (post.comments || [])
+        const likedIds = getLikedPostIds();
+        const isLiked = likedIds.includes(post.id);
+
+        const commentsObj = post.comments || {};
+        const commentEntries = Object.keys(commentsObj)
+          .map((cid) => ({ id: cid, ...commentsObj[cid] }))
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+        const commentsHtml = commentEntries
           .map(
-            (c, idx) => `
+            (c) => `
             <div class="comment-item">
               <div><strong style="color:${getClassInfo(c.author).color};">Lớp ${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>
-              ${isAdminLoggedIn ? `<button type="button" class="btn-del-mini" onclick="deleteCommentByAdmin('${post.id}', ${idx})"><i class="fa-solid fa-trash"></i></button>` : ""}
+              ${isAdminLoggedIn ? `<button type="button" class="btn-del-mini" onclick="deleteCommentByAdmin('${post.id}', '${c.id}')"><i class="fa-solid fa-trash"></i></button>` : ""}
             </div>
           `,
           )
@@ -3703,7 +3405,7 @@
                 <div class="post-avatar" style="background:${info.color};">${escapeHtml(post.className)}</div>
                 <div>
                   <div class="post-class">Lớp ${escapeHtml(post.className)}</div>
-                  <div class="post-time">${escapeHtml(post.time)}</div>
+                  <div class="post-time">${escapeHtml(post.time || "")}</div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
@@ -3713,11 +3415,11 @@
             </div>
             <div class="post-body">${escapeHtml(post.content)}</div>
             <div class="post-actions">
-              <button type="button" class="action-btn ${post.liked ? "liked" : ""}" onclick="toggleLike(event, '${post.id}')">
-                <i class="fa-${post.liked ? "solid" : "regular"} fa-heart"></i>
-                <span>${post.likes} Thích</span>
+              <button type="button" class="action-btn ${isLiked ? "liked" : ""}" onclick="toggleLike(event, '${post.id}')">
+                <i class="fa-${isLiked ? "solid" : "regular"} fa-heart"></i>
+                <span>${post.likes || 0} Thích</span>
               </button>
-              <span class="action-btn"><i class="fa-regular fa-comment"></i><span>${(post.comments || []).length} Bình luận</span></span>
+              <span class="action-btn"><i class="fa-regular fa-comment"></i><span>${commentEntries.length} Bình luận</span></span>
             </div>
             <div class="comments-box">
               ${commentsHtml}
@@ -3731,32 +3433,35 @@
       }
 
       function renderFeed() {
-        const posts = getPosts();
         const filtered =
           currentFeedFilter === "all"
-            ? posts
-            : posts.filter((p) => p.type === currentFeedFilter);
+            ? dbPosts
+            : dbPosts.filter((p) => p.type === currentFeedFilter);
         document.getElementById("feed-count-badge").textContent =
           `${filtered.length} bài đăng`;
         document.getElementById("full-feed-list").innerHTML =
           filtered.length > 0
             ? filtered.map(buildPostCardHtml).join("")
             : '<div style="text-align:center; color:#64748b; padding:24px;">Chưa có bài đăng nào 🌱</div>';
-        document.getElementById("home-feed-preview").innerHTML = posts
-          .slice(0, 2)
-          .map(buildPostCardHtml)
-          .join("");
+        document.getElementById("home-feed-preview").innerHTML =
+          dbPosts.length > 0
+            ? dbPosts.slice(0, 2).map(buildPostCardHtml).join("")
+            : '<div style="text-align:center; color:#64748b; padding:18px;">Chưa có hoạt động nào. Hãy gửi báo cáo đầu tiên! 🌱</div>';
       }
 
       function toggleLike(event, postId) {
-        const posts = getPosts();
-        const post = posts.find((p) => p.id === postId);
-        if (!post) return;
-        post.liked = !post.liked;
-        post.likes = Math.max(0, post.likes + (post.liked ? 1 : -1));
-        savePosts(posts);
-        renderFeed();
-        if (post.liked && event?.currentTarget) {
+        const likedIds = getLikedPostIds();
+        const idx = likedIds.indexOf(postId);
+        const isAdding = idx === -1;
+        if (isAdding) likedIds.push(postId);
+        else likedIds.splice(idx, 1);
+        saveLikedPostIds(likedIds);
+
+        db.ref(`schoollink/posts/${postId}/likes`).transaction((curr) =>
+          Math.max(0, (curr || 0) + (isAdding ? 1 : -1)),
+        );
+
+        if (isAdding && event?.currentTarget) {
           const heart = document.createElement("span");
           heart.className = "floating-heart";
           heart.textContent = "💖";
@@ -3768,16 +3473,18 @@
       function addComment(event, postId) {
         event.preventDefault();
         if (!checkSpamAllowed()) return;
-        const text = event.target.querySelector("input").value.trim();
+        const input = event.target.querySelector("input");
+        const text = input.value.trim();
         if (!text) return;
-        const posts = getPosts();
-        const post = posts.find((p) => p.id === postId);
-        if (!post) return;
-        if (!post.comments) post.comments = [];
-        post.comments.push({ author: currentClass, text });
-        savePosts(posts);
+
+        db.ref(`schoollink/posts/${postId}/comments`).push({
+          author: currentClass,
+          text,
+          createdAt: Date.now(),
+        });
+
+        input.value = "";
         recordSpamAction();
-        renderFeed();
         showToast("Đã gửi bình luận! 💬");
       }
 
@@ -3807,38 +3514,32 @@
           ? target
           : `${baseUrl}?class=${encodeURIComponent(target)}`;
 
-        const list = getCustomQrs();
-        list.unshift({
-          id: `custom-${Date.now()}`,
+        db.ref("schoollink/customQrs").push({
           name: title,
           grade: "custom",
           color,
           colorName: "Màu Admin tùy chọn",
           qrUrl,
           targetText: target,
+          createdAt: Date.now(),
         });
-        saveCustomQrs(list);
+
         document.getElementById("custom-qr-title").value = "";
         document.getElementById("custom-qr-target").value = "";
-        renderQrGrid();
         fireConfetti();
-        showToast(`Đã tạo mã QR "${title}" thành công!`);
+        showToast(`Đã tạo mã QR "${title}" đồng bộ toàn trường!`);
       }
 
       function deleteCustomQr(qrId) {
         if (!isAdminLoggedIn) return;
-        saveCustomQrs(getCustomQrs().filter((i) => i.id !== qrId));
-        renderQrGrid();
+        db.ref(`schoollink/customQrs/${qrId}`).remove();
         showToast("Đã xóa mã QR tùy chỉnh.");
       }
 
       function renderQrGrid() {
         const grid = document.getElementById("qr-grid");
         if (!grid) return;
-        const customItems = getCustomQrs().map((i) => ({
-          ...i,
-          isCustom: true,
-        }));
+        const customItems = dbCustomQrs.map((i) => ({ ...i, isCustom: true }));
         const allItems = [...CLASSES_DATA, ...customItems];
         const list =
           currentGradeFilter === "all"
@@ -3932,6 +3633,7 @@
         selectClass(params.get("class") || params.get("lop") || "12B1");
         syncAdminUi();
         startCooldownTicker();
+        initRealtimeListeners();
       });
     </script>
   </body>
