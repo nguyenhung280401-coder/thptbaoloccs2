@@ -1,0 +1,3938 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>SCHOOLLINK — Kết nối tài sản – Kết nối nhà trường</title>
+
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Quicksand:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- QRCode.js & Canvas Confetti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+      /* ==========================================================================
+         1. HỆ THỐNG MÀU PASTEL TƯƠI SÁNG & KHOẢNG CÁCH THOÁNG ĐÃNG
+         ========================================================================== */
+      :root {
+        --teal: #14b8a6;
+        --teal-dark: #0d9488;
+        --teal-soft: #e6fffa;
+        --coral: #f43f5e;
+        --coral-soft: #fff1f2;
+        --amber: #f59e0b;
+        --amber-soft: #fffbeb;
+        --lavender: #8b5cf6;
+        --lavender-soft: #f5f3ff;
+        --sky: #0ea5e9;
+        --sky-soft: #f0f9ff;
+
+        --status-none: #cbd5e1;
+        --status-enough: #22c55e;
+        --status-surplus: #3b82f6;
+        --status-shortage: #eab308;
+        --status-broken: #ef4444;
+
+        --surface: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border: #e2e8f0;
+
+        --shadow-card:
+          0 14px 34px -8px rgba(15, 23, 42, 0.08),
+          0 4px 12px -2px rgba(15, 23, 42, 0.04);
+        --shadow-btn: 0 8px 18px -4px rgba(20, 184, 166, 0.35);
+
+        --radius-sm: 14px;
+        --radius-md: 18px;
+        --radius-lg: 24px;
+        --radius-full: 9999px;
+
+        --font-body: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-display: "Quicksand", "Nunito", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        color: var(--text-main);
+        background: linear-gradient(
+          135deg,
+          #fffbeb 0%,
+          #f0fdf9 35%,
+          #fff1f2 70%,
+          #f0f9ff 100%
+        );
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Bong bóng Pastel trôi nhẹ ở nền */
+      .bg-blobs {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(55px);
+        opacity: 0.5;
+        animation: floatBlob 10s ease-in-out infinite;
+      }
+
+      .blob-1 {
+        width: 280px;
+        height: 280px;
+        background: #99f6e4;
+        top: -70px;
+        left: -60px;
+      }
+      .blob-2 {
+        width: 300px;
+        height: 300px;
+        background: #fecdd3;
+        top: 25%;
+        right: -80px;
+        animation-delay: 2.5s;
+      }
+      .blob-3 {
+        width: 260px;
+        height: 260px;
+        background: #ddd6fe;
+        bottom: -60px;
+        left: 18%;
+        animation-delay: 5s;
+      }
+      .blob-4 {
+        width: 220px;
+        height: 220px;
+        background: #fde68a;
+        bottom: 12%;
+        right: 12%;
+        animation-delay: 7s;
+      }
+
+      @keyframes floatBlob {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+        }
+        50% {
+          transform: translateY(-18px) scale(1.06);
+        }
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: translateY(14px) scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes floatHeart {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -44px) scale(1.45);
+        }
+      }
+
+      .animate-pop {
+        animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Container chính */
+      .app-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 20px 16px 86px;
+      }
+
+      /* ==========================================================================
+         2. HEADER & 3 TAB ĐIỀU HƯỚNG
+         ========================================================================== */
+      .hero-banner {
+        background: linear-gradient(
+          135deg,
+          #14b8a6 0%,
+          #0ea5e9 52%,
+          #8b5cf6 100%
+        );
+        color: #ffffff;
+        border-radius: 26px;
+        padding: 26px 22px;
+        text-align: center;
+        box-shadow: 0 14px 30px -6px rgba(14, 165, 233, 0.32);
+        margin-bottom: 18px;
+        border: 3px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .hero-logo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.22);
+        padding: 5px 16px;
+        border-radius: var(--radius-full);
+        font-size: 0.84rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+        backdrop-filter: blur(6px);
+      }
+
+      .hero-banner h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+      }
+
+      .hero-banner p {
+        margin-top: 6px;
+        font-size: clamp(0.9rem, 2.5vw, 1.04rem);
+        font-weight: 600;
+        opacity: 0.96;
+      }
+
+      .nav-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        padding: 8px;
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-card);
+        border: 2px solid #ffffff;
+        margin-bottom: 18px;
+      }
+
+      .nav-btn {
+        padding: 12px 14px;
+        border-radius: var(--radius-full);
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.22s ease;
+        text-align: center;
+      }
+
+      .nav-btn:hover {
+        color: var(--teal-dark);
+        background: var(--teal-soft);
+        transform: translateY(-2px);
+      }
+
+      .nav-btn.active {
+        background: linear-gradient(135deg, var(--teal), var(--sky));
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(20, 184, 166, 0.32);
+      }
+
+      /* ==========================================================================
+         3. CARD & SECTION STYLES
+         ========================================================================== */
+      .card {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-lg);
+        border: 2px solid #ffffff;
+        box-shadow: var(--shadow-card);
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+
+      .block-title {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        line-height: 1.4;
+      }
+
+      .divider {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+        margin: 22px 0;
+      }
+
+      /* Thanh trạng thái ngang 10B1 -> 12B11 */
+      .linear-status-bar {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 6px 2px 10px;
+        margin-bottom: 14px;
+        scrollbar-width: thin;
+      }
+
+      .status-pill-item {
+        min-width: 62px;
+        padding: 8px 6px;
+        border-radius: 12px;
+        text-align: center;
+        border: 2px solid #e2e8f0;
+        background: #f8fafc;
+        color: #64748b;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .status-pill-item:hover {
+        transform: translateY(-2px);
+      }
+
+      .status-pill-item.active-class {
+        box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.25);
+        transform: translateY(-2px);
+      }
+
+      .status-pill-name {
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .status-pill-delta {
+        font-size: 0.72rem;
+        font-weight: 800;
+        margin-top: 2px;
+        line-height: 1.2;
+      }
+
+      .st-none {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #64748b;
+      }
+      .st-enough {
+        background: #dcfce7;
+        border-color: #22c55e;
+        color: #166534;
+      }
+      .st-surplus {
+        background: #dbeafe;
+        border-color: #3b82f6;
+        color: #1e40af;
+      }
+      .st-shortage {
+        background: #fef9c3;
+        border-color: #eab308;
+        color: #854d0e;
+      }
+      .st-broken {
+        background: #fee2e2;
+        border-color: #ef4444;
+        color: #991b1b;
+      }
+
+      /* Giới thiệu trường em */
+      .school-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 15px 18px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(135deg, #f0f9ff 0%, #e6fffa 100%);
+        border: 2px solid #bae6fd;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .school-row:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(14, 165, 233, 0.16);
+      }
+
+      .school-row-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .school-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        background: #ffffff;
+        color: var(--sky);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: 0 4px 10px rgba(14, 165, 233, 0.14);
+        flex-shrink: 0;
+      }
+
+      .school-title {
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .school-sub {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      /* Thông tin tài sản */
+      .asset-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 18px 20px;
+        border-radius: var(--radius-md);
+        border: 2.5px solid var(--teal);
+        background: var(--teal-soft);
+        transition: all 0.25s ease;
+      }
+
+      .asset-class-name {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .color-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+        box-shadow:
+          0 0 0 4px #ffffff,
+          0 0 0 6px rgba(15, 23, 42, 0.08);
+      }
+
+      .class-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 15px;
+        border-radius: var(--radius-full);
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      /* 3 thẻ chọn báo cáo */
+      .report-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .report-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        border: 2.5px solid var(--border);
+        background: #ffffff;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: left;
+        width: 100%;
+      }
+
+      .report-option:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+      }
+
+      .report-emoji {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      .report-option-found .report-emoji {
+        background: var(--teal-soft);
+      }
+      .report-option-damage .report-emoji {
+        background: var(--coral-soft);
+      }
+      .report-option-inventory .report-emoji {
+        background: var(--lavender-soft);
+      }
+
+      .report-option-found.selected {
+        border-color: var(--teal);
+        background: var(--teal-soft);
+      }
+      .report-option-damage.selected {
+        border-color: var(--coral);
+        background: var(--coral-soft);
+      }
+      .report-option-inventory.selected {
+        border-color: var(--lavender);
+        background: var(--lavender-soft);
+      }
+
+      .report-option-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .report-option-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--text-main);
+      }
+
+      .report-option-desc {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .report-check {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2.5px solid #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 10px;
+      }
+
+      .report-option-found.selected .report-check {
+        border-color: var(--teal);
+        background: var(--teal);
+        color: #fff;
+      }
+      .report-option-damage.selected .report-check {
+        border-color: var(--coral);
+        background: var(--coral);
+        color: #fff;
+      }
+      .report-option-inventory.selected .report-check {
+        border-color: var(--lavender);
+        background: var(--lavender);
+        color: #fff;
+      }
+
+      .report-form-panel {
+        margin-top: 16px;
+        padding: 18px;
+        border-radius: var(--radius-md);
+        background: #f8fafc;
+        border: 2px dashed #cbd5e1;
+        animation: popIn 0.28s ease forwards;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        color: var(--text-main);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 2px solid #e2e8f0;
+        background: #ffffff;
+        font-size: 0.94rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+        outline: none;
+        transition:
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.14);
+      }
+
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.58;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+      .btn-block {
+        width: 100%;
+      }
+
+      .btn-teal {
+        background: linear-gradient(135deg, var(--teal), var(--sky));
+        color: #fff;
+        box-shadow: var(--shadow-btn);
+      }
+      .btn-coral {
+        background: linear-gradient(135deg, #fb7185, var(--coral));
+        color: #fff;
+        box-shadow: 0 8px 18px -4px rgba(244, 63, 94, 0.35);
+      }
+      .btn-lavender {
+        background: linear-gradient(135deg, #a78bfa, var(--lavender));
+        color: #fff;
+        box-shadow: 0 8px 18px -4px rgba(139, 92, 246, 0.35);
+      }
+      .btn-amber {
+        background: linear-gradient(135deg, #fbbf24, var(--amber));
+        color: #1e293b;
+        box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.3);
+      }
+      .btn-soft {
+        background: #f1f5f9;
+        color: var(--text-main);
+        border: 2px solid var(--border);
+      }
+
+      .btn-del-mini {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: var(--coral-soft);
+        color: var(--coral);
+        border: 1.5px solid #fecdd3;
+        font-size: 0.78rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .btn-del-mini:hover:not(:disabled) {
+        background: var(--coral);
+        color: #ffffff;
+      }
+
+      /* Admin Bar & Panel */
+      .admin-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        background: #fffbeb;
+        border: 2px solid #fde68a;
+        margin-bottom: 18px;
+      }
+
+      .admin-ring-stats-box {
+        padding: 20px;
+        border-radius: var(--radius-lg);
+        background: #ffffff;
+        border: 2px solid #bae6fd;
+        box-shadow: 0 10px 26px rgba(14, 165, 233, 0.08);
+        margin-bottom: 20px;
+        animation: popIn 0.28s ease forwards;
+      }
+
+      .ring-stats-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .hollow-ring-chart {
+        width: 162px;
+        height: 162px;
+        border-radius: 50%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .hollow-ring-chart::after {
+        content: "";
+        position: absolute;
+        inset: 23px;
+        border-radius: 50%;
+        background: #ffffff;
+        pointer-events: none;
+      }
+
+      .ring-center-label {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        line-height: 1.25;
+      }
+
+      .ring-legend-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(145px, 1fr));
+        gap: 10px 14px;
+        flex: 1;
+        min-width: 220px;
+      }
+
+      .ring-legend-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .ring-swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* CSKH Queue in Admin */
+      .admin-sub-panel {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 2px dashed #e2e8f0;
+      }
+
+      .cskh-queue-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cskh-req-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #f0f9ff;
+        border: 1.5px solid #bae6fd;
+      }
+
+      .cskh-req-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* 33-class Admin Inventory Table */
+      .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        max-height: 360px;
+        overflow-y: auto;
+      }
+
+      .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+        min-width: 640px;
+      }
+
+      .admin-table th {
+        position: sticky;
+        top: 0;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 800;
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1.5px solid #e2e8f0;
+        z-index: 2;
+      }
+
+      .admin-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+      }
+
+      .badge-open {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #15803d;
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .badge-locked {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #fee2e2;
+        color: #b91c1c;
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .toggle-lock-btn {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.16s ease;
+      }
+
+      .toggle-lock-btn.is-locked {
+        background: #22c55e;
+        color: #ffffff;
+      }
+
+      .toggle-lock-btn.is-open {
+        background: #ef4444;
+        color: #ffffff;
+      }
+
+      /* Stepper chọn số ghế Dư / Thiếu / Hư chính xác (- / +) */
+      .delta-stepper-box {
+        background: #ffffff;
+        border: 2px solid #c4b5fd;
+        border-radius: var(--radius-sm);
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        animation: popIn 0.2s ease forwards;
+      }
+
+      .delta-stepper-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .delta-step-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #f3e8ff;
+        color: #6d28d9;
+        font-size: 1.25rem;
+        font-weight: 900;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #ddd6fe;
+        transition: all 0.15s ease;
+      }
+
+      .delta-step-btn:hover {
+        background: #7c3aed;
+        color: #ffffff;
+      }
+
+      .delta-step-input {
+        width: 82px;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        font-weight: 800;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 2px solid #ddd6fe;
+        outline: none;
+      }
+
+      .count-locked-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #92400e;
+        border: 1.5px solid #f59e0b;
+        font-size: 0.74rem;
+        font-weight: 800;
+      }
+
+      /* Anti-spam cooldown banner & filter pills */
+      .cooldown-banner {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background: #fff1f2;
+        border: 2px solid #fecdd3;
+        color: #be123c;
+        font-size: 0.86rem;
+        font-weight: 800;
+      }
+
+      .cooldown-progress-wrap {
+        width: 100%;
+        height: 7px;
+        border-radius: var(--radius-full);
+        background: #ffe4e6;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .cooldown-progress-bar {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #fb7185, #e11d48);
+        transition: width 0.25s linear;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .filter-pill {
+        padding: 7px 14px;
+        border-radius: var(--radius-full);
+        background: #f1f5f9;
+        color: var(--text-muted);
+        font-size: 0.84rem;
+        font-weight: 800;
+        transition: all 0.16s ease;
+      }
+
+      .filter-pill:hover {
+        background: #e2e8f0;
+        color: var(--text-main);
+      }
+
+      .filter-pill.active {
+        background: linear-gradient(135deg, var(--teal), var(--sky));
+        color: #ffffff;
+      }
+
+      .quick-fill-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+
+      .quick-fill-btn {
+        padding: 5px 11px;
+        border-radius: var(--radius-full);
+        background: #f3e8ff;
+        color: #6d28d9;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .quick-fill-btn:hover {
+        background: #e9d5ff;
+      }
+
+      /* Floating round CSKH button */
+      .cskh-circle-btn {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 45;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(14, 165, 233, 0.36);
+        border: 3px solid #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        font-family: var(--font-display);
+        font-size: 0.68rem;
+        font-weight: 800;
+        transition: transform 0.18s ease;
+      }
+
+      .cskh-circle-btn:hover {
+        transform: translateY(-3px) scale(1.04);
+      }
+
+      .cskh-mini-pill {
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        background: var(--sky-soft);
+        color: #0369a1;
+        border: 1.5px solid #bae6fd;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      /* Feed */
+      .feed-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .post-card {
+        background: #ffffff;
+        border-radius: var(--radius-md);
+        border: 2px solid #f1f5f9;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+        padding: 18px;
+        border-left: 6px solid var(--teal);
+      }
+
+      .post-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .post-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .post-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .post-class {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .post-time {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .post-type-tag {
+        padding: 5px 12px;
+        border-radius: var(--radius-full);
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .type-found {
+        background: #ccfbf1;
+        color: #0f766e;
+      }
+      .type-damage {
+        background: #ffe4e6;
+        color: #be123c;
+      }
+      .type-inventory {
+        background: #f3e8ff;
+        color: #6d28d9;
+      }
+
+      .post-body {
+        font-size: 0.96rem;
+        margin-bottom: 12px;
+        white-space: pre-wrap;
+      }
+
+      .post-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-top: 10px;
+        border-top: 1.5px solid #f1f5f9;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .action-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: var(--radius-full);
+        background: #f8fafc;
+      }
+
+      .action-btn.liked {
+        background: var(--coral-soft);
+        color: var(--coral);
+      }
+
+      .floating-heart {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        font-size: 1.15rem;
+        pointer-events: none;
+        animation: floatHeart 0.75s ease-out forwards;
+      }
+
+      .comments-box {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1.5px dashed #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .comment-item {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 0.86rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .comment-form {
+        display: flex;
+        gap: 8px;
+      }
+
+      .comment-form input {
+        flex: 1;
+        padding: 8px 14px;
+        border-radius: var(--radius-full);
+        border: 2px solid #e2e8f0;
+        font-size: 0.86rem;
+        outline: none;
+      }
+
+      .comment-form button {
+        padding: 8px 16px;
+        border-radius: var(--radius-full);
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.84rem;
+        font-weight: 800;
+      }
+
+      /* QR Grid */
+      .qr-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .admin-creator-box {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        background: #f5f3ff;
+        border: 2px solid #ddd6fe;
+        margin-bottom: 16px;
+      }
+
+      .qr-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .qr-card {
+        border-radius: var(--radius-md);
+        background: #ffffff;
+        border: 3px solid var(--border);
+        padding: 14px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        break-inside: avoid;
+      }
+
+      .qr-card-header {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 10px;
+        color: #fff;
+        font-family: var(--font-display);
+        font-weight: 800;
+      }
+
+      .qr-holder {
+        width: 126px;
+        height: 126px;
+        padding: 5px;
+        background: #fff;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .qr-holder img,
+      .qr-holder canvas,
+      .qr-holder svg {
+        width: 114px !important;
+        height: 114px !important;
+      }
+
+      .qr-color-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      /* Modal & Toast */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 60;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 460px;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+        animation: popIn 0.25s ease forwards;
+      }
+
+      .toast-container {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: calc(100% - 32px);
+        max-width: 420px;
+        pointer-events: none;
+      }
+
+      .toast {
+        background: linear-gradient(135deg, var(--teal-dark), var(--sky));
+        color: #ffffff;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+        text-align: center;
+        animation: popIn 0.24s ease forwards;
+      }
+
+      @media (max-width: 780px) {
+        .qr-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .app-container {
+          padding: 14px 12px 86px;
+        }
+        .card {
+          padding: 18px 14px;
+        }
+        .nav-bar {
+          grid-template-columns: 1fr;
+          border-radius: 22px;
+        }
+        .form-grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .qr-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 10mm;
+        }
+        body {
+          background: #fff !important;
+        }
+        .no-print,
+        .bg-blobs,
+        .nav-bar,
+        .hero-banner,
+        .qr-toolbar,
+        .filter-bar,
+        .toast-container,
+        .modal-backdrop,
+        #view-home,
+        #view-feed,
+        .admin-bar,
+        #admin-ring-stats-panel,
+        .cskh-circle-btn {
+          display: none !important;
+        }
+        #view-qr {
+          display: block !important;
+        }
+        .app-container,
+        .card {
+          max-width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          border: none !important;
+          box-shadow: none !important;
+        }
+        .qr-grid {
+          display: grid !important;
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 6mm !important;
+        }
+        .qr-card {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-blobs no-print" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
+
+    <div class="app-container">
+      <!-- Banner -->
+      <header class="hero-banner no-print animate-pop">
+        <div class="hero-logo-pill">
+          <span>✨</span>
+          <span>Mạng xã hội tài sản học đường</span>
+        </div>
+        <h1>SCHOOLLINK</h1>
+        <p>Kết nối tài sản – Kết nối nhà trường</p>
+      </header>
+
+      <!-- Tabs -->
+      <nav class="nav-bar no-print" aria-label="Điều hướng chính">
+        <button
+          type="button"
+          id="tab-home"
+          class="nav-btn active"
+          onclick="switchTab('home')"
+        >
+          <i class="fa-solid fa-chair"></i>
+          <span>Thông tin & Báo cáo</span>
+        </button>
+        <button
+          type="button"
+          id="tab-feed"
+          class="nav-btn"
+          onclick="switchTab('feed')"
+        >
+          <i class="fa-solid fa-comments"></i>
+          <span>Bảng tin 33 lớp</span>
+        </button>
+        <button
+          type="button"
+          id="tab-qr"
+          class="nav-btn"
+          onclick="switchTab('qr')"
+        >
+          <i class="fa-solid fa-qrcode"></i>
+          <span>33 Mã QR & In Ấn</span>
+        </button>
+      </nav>
+
+      <!-- Admin Bar -->
+      <div class="admin-bar no-print">
+        <div
+          style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"
+        >
+          <span
+            id="admin-status-badge"
+            style="font-weight: 800; font-size: 0.88rem; color: #92400e"
+          >
+            🛡️ Chế độ thường (Khách / Học sinh)
+          </span>
+        </div>
+        <div
+          style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"
+        >
+          <button
+            type="button"
+            id="btn-admin-toggle"
+            class="btn btn-amber"
+            style="padding: 7px 14px; font-size: 0.84rem"
+            onclick="handleAdminButtonClick()"
+          >
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Đăng nhập Admin</span>
+          </button>
+          <button
+            type="button"
+            id="btn-admin-change-pass"
+            class="btn btn-soft hidden"
+            style="padding: 7px 12px; font-size: 0.8rem"
+            onclick="openChangeAdminPassModal()"
+          >
+            Đổi mật khẩu
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD: Hollow Ring Chart + CSKH Queue + 33-Class Manual Lock & Delete Table -->
+      <section
+        id="admin-ring-stats-panel"
+        class="admin-ring-stats-box hidden no-print"
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+          "
+        >
+          <div class="block-title" style="margin-bottom: 0; color: #0369a1">
+            <span>⭕</span>
+            <span>Thống kê ghế toàn trường (Viền tròn Admin)</span>
+          </div>
+          <span
+            id="admin-ring-total-badge"
+            class="filter-pill active"
+            style="padding: 6px 14px; font-size: 0.82rem"
+          >
+            0 ghế • 0 lớp đã kiểm
+          </span>
+        </div>
+
+        <div class="ring-stats-layout">
+          <div
+            id="admin-hollow-ring"
+            class="hollow-ring-chart"
+            style="background: conic-gradient(#e2e8f0 0deg 360deg)"
+          >
+            <div class="ring-center-label">
+              <div
+                id="ring-center-count"
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.45rem;
+                  font-weight: 800;
+                  color: #0f172a;
+                "
+              >
+                0
+              </div>
+              <div
+                style="
+                  font-size: 0.74rem;
+                  font-weight: 700;
+                  color: var(--text-muted);
+                "
+              >
+                Tổng ghế
+              </div>
+            </div>
+          </div>
+
+          <div class="ring-legend-grid">
+            <div class="ring-legend-item" style="border-color: #86efac">
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span class="ring-swatch" style="background: #22c55e"></span>
+                <span>Lớp đủ ghế</span>
+              </span>
+              <span id="stat-ring-enough" style="color: #15803d">0</span>
+            </div>
+
+            <div class="ring-legend-item" style="border-color: #93c5fd">
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span class="ring-swatch" style="background: #3b82f6"></span>
+                <span>Ghế dư</span>
+              </span>
+              <span id="stat-ring-surplus" style="color: #1d4ed8">+0</span>
+            </div>
+
+            <div class="ring-legend-item" style="border-color: #fde047">
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span class="ring-swatch" style="background: #eab308"></span>
+                <span>Ghế thiếu</span>
+              </span>
+              <span id="stat-ring-shortage" style="color: #a16207">-0</span>
+            </div>
+
+            <div class="ring-legend-item" style="border-color: #fca5a5">
+              <span style="display: inline-flex; align-items: center; gap: 8px">
+                <span class="ring-swatch" style="background: #ef4444"></span>
+                <span>Ghế hư</span>
+              </span>
+              <span id="stat-ring-broken" style="color: #b91c1c">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hàng đợi CSKH -->
+        <div class="admin-sub-panel">
+          <div
+            style="
+              font-family: var(--font-display);
+              font-weight: 800;
+              font-size: 0.96rem;
+              color: #0369a1;
+              margin-bottom: 10px;
+            "
+          >
+            📩 Yêu cầu CSKH đang chờ (<span id="cskh-queue-count">0</span>)
+          </div>
+          <div id="admin-cskh-queue" class="cskh-queue-list"></div>
+        </div>
+
+        <!-- Bảng quản lý 33 lớp: Admin tự tay Mở/Khóa ô tổng số ghế & Xóa ghế -->
+        <div class="admin-sub-panel">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin-bottom: 10px;
+            "
+          >
+            <div
+              style="
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 0.96rem;
+                color: #0369a1;
+              "
+            >
+              📋 Quản lý khóa ô "Tổng số ghế" & dữ liệu ghế (33 lớp)
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button
+                type="button"
+                class="btn btn-teal"
+                style="padding: 5px 12px; font-size: 0.78rem"
+                onclick="setAllClassesLock(false)"
+              >
+                Mở tất cả
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft"
+                style="padding: 5px 12px; font-size: 0.78rem"
+                onclick="setAllClassesLock(true)"
+              >
+                Khóa tất cả
+              </button>
+              <button
+                type="button"
+                class="btn-del-mini"
+                style="padding: 5px 12px; font-size: 0.78rem"
+                onclick="deleteAllClassesInventoryByAdmin()"
+              >
+                <i class="fa-solid fa-trash"></i>
+                <span>Xóa ghế 33 lớp</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Lớp</th>
+                  <th>Tổng ghế</th>
+                  <th>Tình trạng chi tiết</th>
+                  <th>Ô số ghế</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-class-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 1: THÔNG TIN & BÁO CÁO -->
+      <main id="view-home">
+        <div class="card animate-pop">
+          <!-- Thanh trạng thái ngang 10B1 -> 12B11 -->
+          <div class="block-title" style="margin-bottom: 8px; font-size: 1rem">
+            <span>📊</span>
+            <span>Tình trạng ghế 33 lớp (10B1 → 12B11)</span>
+          </div>
+          <div id="linear-status-bar" class="linear-status-bar"></div>
+
+          <!-- Giới thiệu trường em -->
+          <div class="school-row" onclick="openSchoolModal()">
+            <div class="school-row-left">
+              <div class="school-icon"><i class="fa-solid fa-school"></i></div>
+              <div>
+                <div class="school-title">Giới thiệu trường em</div>
+                <div class="school-sub">
+                  Xem thông tin & đường dẫn chính thức của trường
+                </div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: #0ea5e9"></i>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Thông tin tài sản -->
+          <div class="block-title">
+            <span>🪑</span>
+            <span>Thông tin tài sản</span>
+          </div>
+          <div id="asset-info-box" class="asset-box">
+            <div>
+              <div class="asset-class-name">
+                <span id="current-class-dot" class="color-dot"></span>
+                <span id="current-class-label">Ghế lớp 12B1</span>
+              </div>
+              <div
+                style="
+                  font-size: 0.88rem;
+                  font-weight: 700;
+                  color: var(--text-muted);
+                "
+              >
+                🟢 Tài sản lớp học đang hoạt động
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+              "
+            >
+              <span id="current-class-badge" class="class-badge">Lớp 12B1</span>
+              <select
+                id="class-switcher"
+                class="form-select"
+                style="
+                  width: auto;
+                  margin-bottom: 0;
+                  padding: 8px 14px;
+                  font-size: 0.86rem;
+                  font-weight: 700;
+                  border-radius: 999px;
+                "
+                onchange="selectClass(this.value)"
+                aria-label="Chọn lớp"
+              ></select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 3 Chức năng báo cáo -->
+          <div class="block-title">
+            <span>📣</span>
+            <span>Các chức năng báo cáo</span>
+          </div>
+          <div class="report-list">
+            <button
+              type="button"
+              id="opt-found"
+              class="report-option report-option-found"
+              onclick="selectReportType('found')"
+            >
+              <div class="report-emoji">🎁</div>
+              <div class="report-option-content">
+                <div class="report-option-title">Tìm thấy tài sản</div>
+                <div class="report-option-desc">
+                  Ghi chú báo dư ghế hoặc nhặt được ghế để lớp khác qua lấy nhé!
+                </div>
+              </div>
+              <span class="report-check"
+                ><i class="fa-solid fa-check"></i
+              ></span>
+            </button>
+
+            <button
+              type="button"
+              id="opt-damage"
+              class="report-option report-option-damage"
+              onclick="selectReportType('damage')"
+            >
+              <div class="report-emoji">🛠️</div>
+              <div class="report-option-content">
+                <div class="report-option-title">Báo cáo hư hỏng</div>
+                <div class="report-option-desc">
+                  Báo ghế gãy chân để sửa kịp thời.
+                </div>
+              </div>
+              <span class="report-check"
+                ><i class="fa-solid fa-check"></i
+              ></span>
+            </button>
+
+            <button
+              type="button"
+              id="opt-inventory"
+              class="report-option report-option-inventory"
+              onclick="selectReportType('inventory')"
+            >
+              <div class="report-emoji">📋</div>
+              <div class="report-option-content">
+                <div class="report-option-title">Kiểm kê tài sản</div>
+                <div class="report-option-desc">
+                  Cập nhật số lượng và tình trạng ghế hiện tại của lớp lên hệ
+                  thống.
+                </div>
+              </div>
+              <span class="report-check"
+                ><i class="fa-solid fa-check"></i
+              ></span>
+            </button>
+          </div>
+
+          <div id="cooldown-banner-home" class="cooldown-banner hidden">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span>⏳</span>
+              <span id="cooldown-text-home"
+                >Bạn gửi hơi nhanh rồi! Vui lòng đợi 20s để gửi tiếp...</span
+              >
+            </div>
+            <div class="cooldown-progress-wrap">
+              <div id="cooldown-bar-home" class="cooldown-progress-bar"></div>
+            </div>
+          </div>
+
+          <div
+            id="report-form-container"
+            class="hidden report-form-panel"
+          ></div>
+        </div>
+
+        <!-- Hoạt động mới nhất -->
+        <div class="card animate-pop">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              margin-bottom: 14px;
+              flex-wrap: wrap;
+            "
+          >
+            <div class="block-title" style="margin-bottom: 0">
+              <span>🌈</span>
+              <span>Hoạt động mới nhất</span>
+            </div>
+            <button
+              type="button"
+              onclick="switchTab('feed')"
+              style="
+                color: var(--teal-dark);
+                font-size: 0.88rem;
+                font-weight: 800;
+                padding: 6px 12px;
+                border-radius: 999px;
+                background: var(--teal-soft);
+              "
+            >
+              Xem tất cả →
+            </button>
+          </div>
+          <div id="home-feed-preview" class="feed-list"></div>
+        </div>
+      </main>
+
+      <!-- VIEW 2: BẢNG TIN 33 LỚP -->
+      <section id="view-feed" class="hidden">
+        <div class="card animate-pop">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 10px;
+              margin-bottom: 14px;
+            "
+          >
+            <div class="block-title" style="margin-bottom: 0">
+              <span>💬</span>
+              <span>Bảng tin tài sản 33 lớp</span>
+            </div>
+            <span
+              id="feed-count-badge"
+              style="
+                font-size: 0.82rem;
+                font-weight: 800;
+                color: var(--teal-dark);
+                background: var(--teal-soft);
+                padding: 5px 12px;
+                border-radius: 999px;
+              "
+            ></span>
+          </div>
+
+          <div class="filter-bar">
+            <button
+              type="button"
+              class="filter-pill active"
+              onclick="setFeedFilter('all', this)"
+            >
+              ✨ Tất cả
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setFeedFilter('found', this)"
+            >
+              🎁 Tìm thấy
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setFeedFilter('damage', this)"
+            >
+              🛠️ Hư hỏng
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setFeedFilter('inventory', this)"
+            >
+              📋 Kiểm kê
+            </button>
+          </div>
+
+          <div id="cooldown-banner-feed" class="cooldown-banner hidden">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span>⏳</span>
+              <span id="cooldown-text-feed"
+                >Bạn gửi hơi nhanh rồi! Vui lòng đợi 20s để gửi tiếp...</span
+              >
+            </div>
+            <div class="cooldown-progress-wrap">
+              <div id="cooldown-bar-feed" class="cooldown-progress-bar"></div>
+            </div>
+          </div>
+
+          <div id="full-feed-list" class="feed-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 33 MÃ QR & IN ẤN -->
+      <section id="view-qr" class="hidden">
+        <div class="card animate-pop">
+          <div class="qr-toolbar no-print">
+            <div>
+              <div class="block-title" style="margin-bottom: 4px">
+                <span>🎨</span>
+                <span>33 Mã QR phân biệt theo màu lớp</span>
+              </div>
+              <div style="font-size: 0.86rem; color: var(--text-muted)">
+                Mỗi lớp có 1 màu sắc đối lập riêng biệt để dán lên ghế và nhận
+                diện nhanh
+              </div>
+            </div>
+            <button type="button" class="btn btn-teal" onclick="window.print()">
+              <i class="fa-solid fa-print"></i>
+              <span>In 33 mã QR (Chuẩn A4)</span>
+            </button>
+          </div>
+
+          <div class="filter-bar no-print">
+            <button
+              type="button"
+              class="filter-pill active"
+              onclick="setGradeFilter('all', this)"
+            >
+              Tất cả lớp
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setGradeFilter('10', this)"
+            >
+              Khối 10
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setGradeFilter('11', this)"
+            >
+              Khối 11
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setGradeFilter('12', this)"
+            >
+              Khối 12
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              onclick="setGradeFilter('custom', this)"
+            >
+              ✨ QR Admin tạo
+            </button>
+          </div>
+
+          <div id="admin-qr-creator" class="admin-creator-box hidden no-print">
+            <div
+              class="block-title"
+              style="margin-bottom: 10px; color: #5b21b6; font-size: 1.05rem"
+            >
+              <span>⚡</span>
+              <span>Admin tạo thêm mã QR tùy chỉnh</span>
+            </div>
+            <form onsubmit="handleAdminCreateQr(event)">
+              <div class="form-grid-2">
+                <div>
+                  <label for="custom-qr-title" class="form-label"
+                    >Tên nhãn / Lớp / Khu vực:</label
+                  >
+                  <input
+                    id="custom-qr-title"
+                    type="text"
+                    required
+                    class="form-input"
+                    placeholder="VD: Phòng Tin học 1"
+                  />
+                </div>
+                <div>
+                  <label for="custom-qr-color" class="form-label"
+                    >Màu nhận diện QR:</label
+                  >
+                  <input
+                    id="custom-qr-color"
+                    type="color"
+                    value="#7C3AED"
+                    class="form-input"
+                    style="height: 46px; padding: 5px 8px; cursor: pointer"
+                  />
+                </div>
+              </div>
+              <label for="custom-qr-target" class="form-label"
+                >Lớp liên kết hoặc đường dẫn / nội dung khi quét QR:</label
+              >
+              <input
+                id="custom-qr-target"
+                type="text"
+                required
+                class="form-input"
+                placeholder="VD: 12B1 hoặc https://..."
+              />
+              <button type="submit" class="btn btn-lavender btn-block">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Tạo & thêm vào lưới mã QR</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="qr-grid" class="qr-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal Đăng nhập Admin -->
+    <div
+      id="admin-login-modal"
+      class="modal-backdrop hidden no-print"
+      onclick="if (event.target === this) closeAdminLoginModal();"
+    >
+      <div class="modal-card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+          "
+        >
+          <div
+            style="
+              font-family: var(--font-display);
+              font-weight: 800;
+              font-size: 1.18rem;
+              color: #92400e;
+            "
+          >
+            🛡️ Đăng nhập quyền Admin
+          </div>
+          <button
+            type="button"
+            onclick="closeAdminLoginModal()"
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              background: #f1f5f9;
+              font-weight: 800;
+            "
+          >
+            ✕
+          </button>
+        </div>
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+          "
+        >
+          Nhập mật khẩu Admin để xem thống kê tổng số ghế, xử lý yêu cầu CSKH,
+          tự tay mở/khóa/xóa ghế từng lớp, xóa tin nhắn và tạo thêm mã QR.
+        </p>
+        <form onsubmit="submitAdminLogin(event)">
+          <label for="admin-pass-input" class="form-label"
+            >Mật khẩu Admin</label
+          >
+          <input
+            id="admin-pass-input"
+            type="password"
+            required
+            class="form-input"
+          />
+          <button type="submit" class="btn btn-amber btn-block">
+            <i class="fa-solid fa-key"></i>
+            <span>Xác nhận đăng nhập</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Giới thiệu trường em -->
+    <div
+      id="school-modal"
+      class="modal-backdrop hidden no-print"
+      onclick="if (event.target === this) closeSchoolModal();"
+    >
+      <div class="modal-card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+          "
+        >
+          <div
+            style="
+              font-family: var(--font-display);
+              font-weight: 800;
+              font-size: 1.2rem;
+              color: var(--teal-dark);
+            "
+          >
+            🏫 Trường THPT Bảo Lộc
+          </div>
+          <button
+            type="button"
+            onclick="closeSchoolModal()"
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              background: #f1f5f9;
+              font-weight: 800;
+            "
+          >
+            ✕
+          </button>
+        </div>
+        <p
+          style="
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+          "
+        >
+          Hệ thống <strong>SCHOOLLINK</strong> kết nối 33 lớp (10B1–10B11,
+          11B1–11B11, 12B1–12B11) giúp học sinh chủ động chia sẻ thông tin
+          dư/thiếu ghế, báo hỏng và kiểm kê tài sản lớp học.
+        </p>
+        <div
+          style="
+            background: var(--sky-soft);
+            border: 2px solid #bae6fd;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.86rem;
+            margin-bottom: 16px;
+          "
+        >
+          <div>
+            <strong>📍 Trường THPT Bảo Lộc Cơ sở 2:</strong>
+            <a
+              href="https://thptbaoloc.edu.vn/"
+              target="_self"
+              style="text-decoration: none; color: red"
+            >
+              Giới thiệu về trường bảo lộc</a
+            >
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-teal btn-block"
+          onclick="closeSchoolModal()"
+        >
+          Đã hiểu ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating round CSKH button -->
+    <button
+      type="button"
+      class="cskh-circle-btn no-print"
+      onclick="openCskhModal()"
+      title="Liên hệ CSKH"
+      aria-label="Liên hệ CSKH"
+    >
+      <i class="fa-solid fa-headset" style="font-size: 1rem"></i>
+      <span>CSKH</span>
+    </button>
+
+    <!-- Modal CSKH -->
+    <div
+      id="cskh-modal"
+      class="modal-backdrop hidden no-print"
+      onclick="if (event.target === this) closeCskhModal();"
+    >
+      <div class="modal-card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span class="cskh-mini-pill">CSKH</span>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 1.15rem;
+                color: #0369a1;
+              "
+            >
+              Hỗ trợ CSKH SCHOOLLINK
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="closeCskhModal()"
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              background: #f1f5f9;
+              font-weight: 800;
+            "
+          >
+            ✕
+          </button>
+        </div>
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+          "
+        >
+          Gửi yêu cầu mở khóa kiểm kê lại cho lớp trưởng, báo QR bị hư/rách hoặc
+          cần hỗ trợ từ Admin:
+        </p>
+        <form onsubmit="submitCskhRequest(event)">
+          <label for="cskh-message-input" class="form-label"
+            >Nội dung nhắn CSKH / Admin</label
+          >
+          <textarea
+            id="cskh-message-input"
+            rows="3"
+            required
+            class="form-textarea"
+          ></textarea>
+          <button type="submit" class="btn btn-teal btn-block">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Gửi yêu cầu tới CSKH / Admin</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container no-print"></div>
+
+    <script>
+      /* ==========================================================================
+         1. BẢNG 33 MÀU ĐỐI LẬP / TƯƠNG PHẢN CAO CHO 33 LỚP
+         ========================================================================== */
+      const CLASSES_DATA = [
+        { name: "10B1", grade: "10", color: "#DC2626", colorName: "Đỏ tươi" },
+        {
+          name: "10B2",
+          grade: "10",
+          color: "#0D9488",
+          colorName: "Xanh ngọc đậm",
+        },
+        { name: "10B3", grade: "10", color: "#EA580C", colorName: "Cam rực" },
+        {
+          name: "10B4",
+          grade: "10",
+          color: "#1D4ED8",
+          colorName: "Xanh dương Hoàng gia",
+        },
+        { name: "10B5", grade: "10", color: "#CA8A04", colorName: "Vàng Gold" },
+        { name: "10B6", grade: "10", color: "#7E22CE", colorName: "Tím đậm" },
+        {
+          name: "10B7",
+          grade: "10",
+          color: "#15803D",
+          colorName: "Xanh lá rừng",
+        },
+        {
+          name: "10B8",
+          grade: "10",
+          color: "#DB2777",
+          colorName: "Hồng Magenta",
+        },
+        {
+          name: "10B9",
+          grade: "10",
+          color: "#0284C7",
+          colorName: "Xanh da trời đậm",
+        },
+        {
+          name: "10B10",
+          grade: "10",
+          color: "#B45309",
+          colorName: "Nâu hổ phách",
+        },
+        {
+          name: "10B11",
+          grade: "10",
+          color: "#1E293B",
+          colorName: "Xanh than đậm",
+        },
+
+        {
+          name: "11B1",
+          grade: "11",
+          color: "#E11D48",
+          colorName: "Đỏ hoa hồng",
+        },
+        {
+          name: "11B2",
+          grade: "11",
+          color: "#059669",
+          colorName: "Xanh lục bảo",
+        },
+        {
+          name: "11B3",
+          grade: "11",
+          color: "#4338CA",
+          colorName: "Xanh chàm Indigo",
+        },
+        { name: "11B4", grade: "11", color: "#D97706", colorName: "Vàng cam" },
+        { name: "11B5", grade: "11", color: "#9333EA", colorName: "Tím tươi" },
+        {
+          name: "11B6",
+          grade: "11",
+          color: "#65A30D",
+          colorName: "Xanh bơ đậm",
+        },
+        {
+          name: "11B7",
+          grade: "11",
+          color: "#BE123C",
+          colorName: "Đỏ rượu vang",
+        },
+        {
+          name: "11B8",
+          grade: "11",
+          color: "#0891B2",
+          colorName: "Xanh Cyan đậm",
+        },
+        { name: "11B9", grade: "11", color: "#C2410C", colorName: "Cam cháy" },
+        {
+          name: "11B10",
+          grade: "11",
+          color: "#2563EB",
+          colorName: "Xanh Cobalt",
+        },
+        {
+          name: "11B11",
+          grade: "11",
+          color: "#A21CAF",
+          colorName: "Tím hồng đậm",
+        },
+
+        {
+          name: "12B1",
+          grade: "12",
+          color: "#0F766E",
+          colorName: "Xanh Teal sâu",
+        },
+        { name: "12B2", grade: "12", color: "#EF4444", colorName: "Đỏ san hô" },
+        { name: "12B3", grade: "12", color: "#4F46E5", colorName: "Tím xanh" },
+        {
+          name: "12B4",
+          grade: "12",
+          color: "#EAB308",
+          colorName: "Vàng chanh đậm",
+        },
+        {
+          name: "12B5",
+          grade: "12",
+          color: "#6D28D9",
+          colorName: "Tím Violet đậm",
+        },
+        {
+          name: "12B6",
+          grade: "12",
+          color: "#16A34A",
+          colorName: "Xanh lá cây",
+        },
+        { name: "12B7", grade: "12", color: "#F97316", colorName: "Cam tươi" },
+        {
+          name: "12B8",
+          grade: "12",
+          color: "#0369A1",
+          colorName: "Xanh biển sâu",
+        },
+        { name: "12B9", grade: "12", color: "#EC4899", colorName: "Hồng rực" },
+        {
+          name: "12B10",
+          grade: "12",
+          color: "#365314",
+          colorName: "Xanh rêu đậm",
+        },
+        {
+          name: "12B11",
+          grade: "12",
+          color: "#991B1B",
+          colorName: "Đỏ đô đậm",
+        },
+      ];
+
+      const STORAGE_KEY = "schoollink_posts_v3";
+      const INVENTORY_DATA_KEY = "schoollink_class_inventory_v3";
+      const INVENTORY_LOCK_KEY = "schoollink_inventory_locked_v3";
+      const ADMIN_PASS_KEY = "schoollink_admin_pass_v1";
+      const CUSTOM_QR_KEY = "schoollink_custom_qr_v1";
+      const CSKH_QUEUE_KEY = "schoollink_cskh_queue_v2";
+      const SPAM_KEY = "schoollink_spam_state_v1";
+      const SPAM_MAX_MESSAGES = 3;
+      const SPAM_WINDOW_MS = 15000;
+      const SPAM_COOLDOWN_MS = 20000;
+
+      let currentClass = "12B1";
+      let selectedReportType = null;
+      let currentFeedFilter = "all";
+      let currentGradeFilter = "all";
+      let cooldownTimerId = null;
+      let isAdminLoggedIn = false;
+
+      /* ==========================================================================
+         2. STORAGE HELPERS
+         ========================================================================== */
+      function getAdminPassword() {
+        try {
+          return localStorage.getItem(ADMIN_PASS_KEY) || "admin123";
+        } catch (e) {
+          return "admin123";
+        }
+      }
+
+      function getPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        const seed = [
+          {
+            id: "seed-1",
+            className: "12B1",
+            type: "found",
+            content: "Lớp tôi đang dư 1 ghế, ai thiếu đến lớp 12B1 lấy nhé!",
+            time: "5 phút trước",
+            likes: 4,
+            liked: false,
+            comments: [
+              {
+                author: "11B2",
+                text: "Cảm ơn lớp 12B1 nhé, bên mình qua nhận ạ!",
+              },
+            ],
+          },
+          {
+            id: "seed-2",
+            className: "10B4",
+            type: "inventory",
+            content: "Kiểm kê tài sản: Hiện tại có 42 ghế (Tình trạng: Đủ).",
+            time: "30 phút trước",
+            likes: 2,
+            liked: false,
+            comments: [],
+          },
+        ];
+        savePosts(seed);
+        return seed;
+      }
+
+      function savePosts(posts) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        } catch (e) {}
+      }
+
+      function getClassInventoryMap() {
+        try {
+          const raw = localStorage.getItem(INVENTORY_DATA_KEY);
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        const seed = {
+          "10B4": {
+            total: 42,
+            state: "Đủ",
+            delta: 0,
+            note: "",
+            updatedAt: "30 phút trước",
+          },
+          "12B1": {
+            total: 43,
+            state: "Dư",
+            delta: 1,
+            note: "Lớp tôi đang dư 1 ghế",
+            updatedAt: "5 phút trước",
+          },
+        };
+        saveClassInventoryMap(seed);
+        return seed;
+      }
+
+      function saveClassInventoryMap(map) {
+        try {
+          localStorage.setItem(INVENTORY_DATA_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function getLockedClasses() {
+        try {
+          const raw = localStorage.getItem(INVENTORY_LOCK_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveLockedClasses(map) {
+        try {
+          localStorage.setItem(INVENTORY_LOCK_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function markClassInventoryLocked(className) {
+        const locked = getLockedClasses();
+        locked[className] = {
+          lockedAt: new Date().toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        };
+        saveLockedClasses(locked);
+      }
+
+      function getCskhQueue() {
+        try {
+          const raw = localStorage.getItem(CSKH_QUEUE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCskhQueue(list) {
+        try {
+          localStorage.setItem(CSKH_QUEUE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function openCskhModal(prefillText = "") {
+        const input = document.getElementById("cskh-message-input");
+        if (input) {
+          input.value =
+            prefillText ||
+            `Xin chào CSKH / Admin, lớp ${currentClass} cần hỗ trợ mở khóa ô tổng số ghế hoặc mã QR.`;
+        }
+        document.getElementById("cskh-modal").classList.remove("hidden");
+      }
+
+      function closeCskhModal() {
+        document.getElementById("cskh-modal").classList.add("hidden");
+      }
+
+      function submitCskhRequest(event) {
+        event.preventDefault();
+        const input = document.getElementById("cskh-message-input");
+        const msg = input ? input.value.trim() : "";
+        if (!msg) return;
+        const queue = getCskhQueue();
+        queue.unshift({
+          id: `cskh-${Date.now()}`,
+          className: currentClass,
+          message: msg,
+          time: new Date().toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        });
+        saveCskhQueue(queue);
+        closeCskhModal();
+        renderAdminRingStats();
+        showToast(
+          `Đã gửi tin nhắn CSKH cho lớp ${currentClass}! Admin sẽ hỗ trợ bạn sớm.`,
+        );
+      }
+
+      function formatStatusBadge(inv) {
+        if (!inv) return { short: "—", full: "Chưa kiểm kê", cls: "st-none" };
+        const d = Math.max(0, parseInt(inv.delta, 10) || 0);
+        if (inv.state === "Dư") {
+          return { short: `+${d}`, full: `Dư +${d} ghế`, cls: "st-surplus" };
+        }
+        if (inv.state === "Thiếu") {
+          return {
+            short: `-${d}`,
+            full: `Thiếu -${d} ghế`,
+            cls: "st-shortage",
+          };
+        }
+        if (inv.state === "Hư") {
+          return { short: `Hư ${d}`, full: `Hư ${d} ghế`, cls: "st-broken" };
+        }
+        return { short: "Đủ", full: "Đủ ghế", cls: "st-enough" };
+      }
+
+      function renderLinearStatusBar() {
+        const bar = document.getElementById("linear-status-bar");
+        if (!bar) return;
+        const invMap = getClassInventoryMap();
+        bar.innerHTML = CLASSES_DATA.map((cls) => {
+          const inv = invMap[cls.name];
+          const meta = formatStatusBadge(inv);
+          const tip = inv
+            ? `${cls.name}: ${inv.total} ghế • ${meta.full}${inv.note ? ` • ${inv.note}` : ""}`
+            : `${cls.name}: Chưa kiểm kê`;
+          const activeCls = cls.name === currentClass ? "active-class" : "";
+          return `
+            <button
+              type="button"
+              class="status-pill-item ${meta.cls} ${activeCls}"
+              title="${escapeHtml(tip)}"
+              onclick="selectClass('${cls.name}')"
+            >
+              <div class="status-pill-name">${cls.name}</div>
+              <div class="status-pill-delta">${escapeHtml(meta.short)}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function getCustomQrs() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_QR_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomQrs(list) {
+        try {
+          localStorage.setItem(CUSTOM_QR_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function getClassInfo(className) {
+        const normalized = String(className || "")
+          .trim()
+          .toUpperCase();
+        return (
+          CLASSES_DATA.find((c) => c.name === normalized) ||
+          CLASSES_DATA.find((c) => c.name === "12B1") ||
+          CLASSES_DATA[0]
+        );
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ==========================================================================
+         3. ADMIN PANEL: HOLLOW RING CHART + CSKH QUEUE + 33-CLASS TABLE
+         ========================================================================== */
+      function computeChairStatsFromInventory() {
+        const invMap = getClassInventoryMap();
+        let totalSeats = 0;
+        let reportedClasses = 0;
+        let enoughClasses = 0;
+        let surplusSeats = 0;
+        let shortageSeats = 0;
+        let brokenSeats = 0;
+
+        CLASSES_DATA.forEach((cls) => {
+          const inv = invMap[cls.name];
+          if (!inv) return;
+          reportedClasses++;
+          totalSeats += Math.max(0, parseInt(inv.total, 10) || 0);
+          const d = Math.max(0, parseInt(inv.delta, 10) || 0);
+          if (inv.state === "Đủ") enoughClasses++;
+          else if (inv.state === "Dư") surplusSeats += d;
+          else if (inv.state === "Thiếu") shortageSeats += d;
+          else if (inv.state === "Hư") brokenSeats += d;
+        });
+
+        return {
+          totalSeats,
+          reportedClasses,
+          enoughClasses,
+          surplusSeats,
+          shortageSeats,
+          brokenSeats,
+        };
+      }
+
+      function renderAdminRingStats() {
+        const panel = document.getElementById("admin-ring-stats-panel");
+        if (!panel) return;
+
+        if (!isAdminLoggedIn) {
+          panel.classList.add("hidden");
+          return;
+        }
+
+        panel.classList.remove("hidden");
+        const {
+          totalSeats,
+          reportedClasses,
+          enoughClasses,
+          surplusSeats,
+          shortageSeats,
+          brokenSeats,
+        } = computeChairStatsFromInventory();
+
+        document.getElementById("stat-ring-enough").textContent =
+          `${enoughClasses} lớp`;
+        document.getElementById("stat-ring-surplus").textContent =
+          `+${surplusSeats} ghế`;
+        document.getElementById("stat-ring-shortage").textContent =
+          `-${shortageSeats} ghế`;
+        document.getElementById("stat-ring-broken").textContent =
+          `${brokenSeats} ghế`;
+        document.getElementById("ring-center-count").textContent = totalSeats;
+        document.getElementById("admin-ring-total-badge").textContent =
+          `${totalSeats} ghế • ${reportedClasses}/33 lớp đã kiểm`;
+
+        const ringEl = document.getElementById("admin-hollow-ring");
+        const sumSegments =
+          enoughClasses + surplusSeats + shortageSeats + brokenSeats;
+        if (ringEl) {
+          if (sumSegments === 0) {
+            ringEl.style.background = "conic-gradient(#e2e8f0 0deg 360deg)";
+          } else {
+            const degEnough = (enoughClasses / sumSegments) * 360;
+            const degSurplus = (surplusSeats / sumSegments) * 360;
+            const degShortage = (shortageSeats / sumSegments) * 360;
+            const stop1 = degEnough.toFixed(2);
+            const stop2 = (degEnough + degSurplus).toFixed(2);
+            const stop3 = (degEnough + degSurplus + degShortage).toFixed(2);
+
+            ringEl.style.background = `conic-gradient(
+              #22c55e 0deg ${stop1}deg,
+              #3b82f6 ${stop1}deg ${stop2}deg,
+              #eab308 ${stop2}deg ${stop3}deg,
+              #ef4444 ${stop3}deg 360deg
+            )`;
+          }
+        }
+
+        renderAdminCskhQueue();
+        renderAdminClassTable();
+      }
+
+      function renderAdminCskhQueue() {
+        const container = document.getElementById("admin-cskh-queue");
+        const countEl = document.getElementById("cskh-queue-count");
+        if (!container || !countEl) return;
+
+        const queue = getCskhQueue();
+        countEl.textContent = `${queue.length}`;
+
+        if (queue.length === 0) {
+          container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.86rem; padding:12px;">Không có yêu cầu CSKH nào đang chờ 🎉</div>`;
+          return;
+        }
+
+        container.innerHTML = queue
+          .map(
+            (req) => `
+          <div class="cskh-req-card">
+            <div style="flex:1; min-width:200px;">
+              <div style="font-weight:800; color:#0369a1; font-size:0.9rem;">
+                Lớp ${escapeHtml(req.className)} <span style="font-weight:600; color:var(--text-muted); font-size:0.78rem;">• ${escapeHtml(req.time)}</span>
+              </div>
+              <div style="font-size:0.86rem; color:var(--text-main); margin-top:2px;">
+                "${escapeHtml(req.message)}"
+              </div>
+            </div>
+            <div class="cskh-req-actions">
+              <button
+                type="button"
+                class="btn btn-teal"
+                style="padding:6px 12px; font-size:0.78rem;"
+                onclick="resolveCskhRequest('${req.id}', true, '${escapeHtml(req.className)}')"
+              >
+                <i class="fa-solid fa-unlock"></i> Mở khóa & Xong
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft"
+                style="padding:6px 12px; font-size:0.78rem;"
+                onclick="resolveCskhRequest('${req.id}', false, '${escapeHtml(req.className)}')"
+              >
+                <i class="fa-solid fa-check"></i> Phản hồi / Xong
+              </button>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function resolveCskhRequest(reqId, shouldUnlock, className) {
+        if (!isAdminLoggedIn) return;
+        const nextQueue = getCskhQueue().filter((r) => r.id !== reqId);
+        saveCskhQueue(nextQueue);
+
+        if (shouldUnlock && className) {
+          const locked = getLockedClasses();
+          delete locked[className];
+          saveLockedClasses(locked);
+          showToast(
+            `Đã mở khóa ô số ghế lớp ${className} và xóa yêu cầu CSKH!`,
+          );
+        } else {
+          showToast(`Đã phản hồi & xóa yêu cầu CSKH của lớp ${className}!`);
+        }
+
+        if (selectedReportType === "inventory") {
+          selectReportType("inventory");
+        }
+        renderAdminRingStats();
+      }
+
+      function renderAdminClassTable() {
+        const tbody = document.getElementById("admin-class-table-body");
+        if (!tbody) return;
+        const invMap = getClassInventoryMap();
+        const lockedMap = getLockedClasses();
+
+        tbody.innerHTML = CLASSES_DATA.map((cls) => {
+          const data = invMap[cls.name];
+          const meta = formatStatusBadge(data);
+          const isLocked = Boolean(lockedMap[cls.name]);
+          return `
+            <tr>
+              <td><strong style="color:${cls.color};">${cls.name}</strong></td>
+              <td>${data ? `<strong>${data.total} ghế</strong>` : '<span style="color:#94a3b8;">—</span>'}</td>
+              <td>
+                <span class="${meta.cls}" style="padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">
+                  ${escapeHtml(meta.full)}
+                </span>
+              </td>
+              <td>
+                ${
+                  isLocked
+                    ? `<span class="badge-locked"><i class="fa-solid fa-lock"></i> Đã khóa</span>`
+                    : `<span class="badge-open"><i class="fa-solid fa-lock-open"></i> Đang mở</span>`
+                }
+              </td>
+              <td>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <button
+                    type="button"
+                    class="toggle-lock-btn ${isLocked ? "is-locked" : "is-open"}"
+                    onclick="toggleClassInventoryLock('${cls.name}')"
+                  >
+                    <i class="fa-solid fa-${isLocked ? "lock-open" : "lock"}"></i>
+                    <span>${isLocked ? "Mở ô số ghế" : "Khóa ô số ghế"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-del-mini"
+                    style="padding:6px 12px; font-size:0.78rem; ${data ? "" : "opacity:0.45; cursor:not-allowed;"}"
+                    onclick="deleteClassInventoryByAdmin('${cls.name}')"
+                    ${data ? "" : "disabled"}
+                  >
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Xóa ghế</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function toggleClassInventoryLock(className) {
+        if (!isAdminLoggedIn) return;
+        const locked = getLockedClasses();
+        if (locked[className]) {
+          delete locked[className];
+          showToast(`Admin đã MỞ khóa ô số ghế cho lớp ${className}!`);
+        } else {
+          locked[className] = {
+            lockedAt: new Date().toLocaleTimeString("vi-VN", {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+            byAdmin: true,
+          };
+          showToast(`Admin đã KHÓA ô số ghế của lớp ${className}!`);
+        }
+        saveLockedClasses(locked);
+        if (selectedReportType === "inventory" && currentClass === className) {
+          selectReportType("inventory");
+        }
+        renderAdminClassTable();
+      }
+
+      function deleteClassInventoryByAdmin(className) {
+        if (!isAdminLoggedIn) return;
+        const invMap = getClassInventoryMap();
+        if (!invMap[className]) {
+          showToast(`Lớp ${className} hiện chưa có dữ liệu ghế để xóa.`);
+          return;
+        }
+        if (
+          !confirm(
+            `Bạn có chắc muốn xóa dữ liệu ghế của lớp ${className} không?`,
+          )
+        ) {
+          return;
+        }
+        delete invMap[className];
+        saveClassInventoryMap(invMap);
+
+        const locked = getLockedClasses();
+        if (locked[className]) {
+          delete locked[className];
+          saveLockedClasses(locked);
+        }
+
+        if (selectedReportType === "inventory" && currentClass === className) {
+          selectReportType("inventory");
+        }
+        renderLinearStatusBar();
+        renderAdminRingStats();
+        showToast(`Admin đã xóa dữ liệu ghế của lớp ${className}!`);
+      }
+
+      function deleteAllClassesInventoryByAdmin() {
+        if (!isAdminLoggedIn) return;
+        if (
+          !confirm(
+            "Bạn có chắc muốn xóa toàn bộ dữ liệu ghế của cả 33 lớp không?",
+          )
+        ) {
+          return;
+        }
+        saveClassInventoryMap({});
+        saveLockedClasses({});
+        if (selectedReportType === "inventory") {
+          selectReportType("inventory");
+        }
+        renderLinearStatusBar();
+        renderAdminRingStats();
+        showToast("Admin đã xóa dữ liệu ghế của cả 33 lớp!");
+      }
+
+      function setAllClassesLock(shouldLock) {
+        if (!isAdminLoggedIn) return;
+        if (!shouldLock) {
+          saveLockedClasses({});
+          showToast("Admin đã MỞ khóa ô số ghế cho toàn bộ 33 lớp!");
+        } else {
+          const allLocked = {};
+          const nowStr = new Date().toLocaleTimeString("vi-VN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          CLASSES_DATA.forEach((cls) => {
+            allLocked[cls.name] = { lockedAt: nowStr, byAdmin: true };
+          });
+          saveLockedClasses(allLocked);
+          showToast("Admin đã KHÓA ô số ghế cho toàn bộ 33 lớp!");
+        }
+        if (selectedReportType === "inventory") {
+          selectReportType("inventory");
+        }
+        renderAdminClassTable();
+      }
+
+      function syncAdminUi() {
+        const badge = document.getElementById("admin-status-badge");
+        const btn = document.getElementById("btn-admin-toggle");
+        const btnPass = document.getElementById("btn-admin-change-pass");
+        const qrCreator = document.getElementById("admin-qr-creator");
+
+        if (isAdminLoggedIn) {
+          badge.textContent = "👑 Đang bật quyền Admin (Quản lý toàn trường)";
+          badge.style.color = "#0f766e";
+          btn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span>Thoát Admin</span>`;
+          btnPass.classList.remove("hidden");
+          if (qrCreator) qrCreator.classList.remove("hidden");
+        } else {
+          badge.textContent = "🛡️ Chế độ thường (Khách / Học sinh)";
+          badge.style.color = "#92400e";
+          btn.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>Đăng nhập Admin</span>`;
+          btnPass.classList.add("hidden");
+          if (qrCreator) qrCreator.classList.add("hidden");
+        }
+        renderAdminRingStats();
+        renderFeed();
+        renderQrGrid();
+      }
+
+      function handleAdminButtonClick() {
+        if (isAdminLoggedIn) {
+          isAdminLoggedIn = false;
+          showToast("Đã thoát chế độ Admin.");
+          syncAdminUi();
+        } else {
+          document.getElementById("admin-pass-input").value = "";
+          document
+            .getElementById("admin-login-modal")
+            .classList.remove("hidden");
+          setTimeout(
+            () => document.getElementById("admin-pass-input").focus(),
+            50,
+          );
+        }
+      }
+
+      function closeAdminLoginModal() {
+        document.getElementById("admin-login-modal").classList.add("hidden");
+      }
+
+      function submitAdminLogin(event) {
+        event.preventDefault();
+        const entered = document
+          .getElementById("admin-pass-input")
+          .value.trim();
+        if (entered === getAdminPassword()) {
+          isAdminLoggedIn = true;
+          closeAdminLoginModal();
+          showToast("Đăng nhập Admin thành công! 👑");
+          syncAdminUi();
+        } else {
+          showToast("Sai mật khẩu Admin! (Mật khẩu mẫu: admin123)");
+        }
+      }
+
+      function openChangeAdminPassModal() {
+        if (!isAdminLoggedIn) return;
+        const nextPass = prompt("Nhập mật khẩu Admin mới (tối thiểu 4 ký tự):");
+        if (!nextPass) return;
+        const trimmed = nextPass.trim();
+        if (trimmed.length < 4) {
+          showToast("Mật khẩu Admin mới cần ít nhất 4 ký tự.");
+          return;
+        }
+        try {
+          localStorage.setItem(ADMIN_PASS_KEY, trimmed);
+          showToast("Đã cập nhật mật khẩu Admin mới!");
+        } catch (e) {}
+      }
+
+      /* ==========================================================================
+         6. ANTI-SPAM (MAX 3 TIN / 15S -> KHÓA 20S)
+         ========================================================================== */
+      function getSpamState() {
+        try {
+          const raw = localStorage.getItem(SPAM_KEY);
+          return raw ? JSON.parse(raw) : { timestamps: [], cooldownUntil: 0 };
+        } catch (e) {
+          return { timestamps: [], cooldownUntil: 0 };
+        }
+      }
+
+      function saveSpamState(state) {
+        try {
+          localStorage.setItem(SPAM_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getRemainingCooldownMs() {
+        return Math.max(0, (getSpamState().cooldownUntil || 0) - Date.now());
+      }
+
+      function checkSpamAllowed() {
+        const remaining = getRemainingCooldownMs();
+        if (remaining > 0) {
+          showToast(
+            `Bạn gửi hơi nhanh rồi! Vui lòng đợi ${Math.ceil(remaining / 1000)}s để gửi tiếp.`,
+          );
+          startCooldownTicker();
+          return false;
+        }
+        return true;
+      }
+
+      function recordSpamAction() {
+        const now = Date.now();
+        const state = getSpamState();
+        const recent = (state.timestamps || []).filter(
+          (ts) => now - ts < SPAM_WINDOW_MS,
+        );
+        recent.push(now);
+        if (recent.length >= SPAM_MAX_MESSAGES) {
+          state.timestamps = [];
+          state.cooldownUntil = now + SPAM_COOLDOWN_MS;
+          saveSpamState(state);
+          startCooldownTicker();
+          showToast(
+            `Đã đạt giới hạn ${SPAM_MAX_MESSAGES} tin nhắn liên tiếp! Tạm khóa gửi trong 20s.`,
+          );
+        } else {
+          state.timestamps = recent;
+          saveSpamState(state);
+        }
+      }
+
+      function startCooldownTicker() {
+        const update = () => {
+          const remaining = getRemainingCooldownMs();
+          const sec = Math.ceil(remaining / 1000);
+          const pct = Math.max(
+            0,
+            Math.min(100, (remaining / SPAM_COOLDOWN_MS) * 100),
+          );
+          [
+            {
+              w: "cooldown-banner-home",
+              t: "cooldown-text-home",
+              b: "cooldown-bar-home",
+            },
+            {
+              w: "cooldown-banner-feed",
+              t: "cooldown-text-feed",
+              b: "cooldown-bar-feed",
+            },
+          ].forEach((ids) => {
+            const w = document.getElementById(ids.w);
+            if (!w) return;
+            if (remaining > 0) {
+              w.classList.remove("hidden");
+              document.getElementById(ids.t).textContent =
+                `Bạn gửi hơi nhanh rồi! Vui lòng đợi ${sec}s để gửi tiếp...`;
+              document.getElementById(ids.b).style.width = `${pct}%`;
+            } else {
+              w.classList.add("hidden");
+            }
+          });
+          document
+            .querySelectorAll(
+              '#report-form-container button[type="submit"], .comment-form button[type="submit"]',
+            )
+            .forEach((btn) => {
+              btn.disabled = remaining > 0;
+            });
+
+          if (remaining <= 0 && cooldownTimerId) {
+            clearInterval(cooldownTimerId);
+            cooldownTimerId = null;
+          }
+        };
+
+        update();
+        if (getRemainingCooldownMs() > 0 && !cooldownTimerId) {
+          cooldownTimerId = setInterval(update, 250);
+        }
+      }
+
+      /* ==========================================================================
+         7. CHỌN LỚP, CHUYỂN TAB & FORM BÁO CÁO
+         ========================================================================== */
+      function populateClassSwitcher() {
+        const selectEl = document.getElementById("class-switcher");
+        if (!selectEl) return;
+        selectEl.innerHTML = CLASSES_DATA.map(
+          (cls) => `<option value="${cls.name}">Lớp ${cls.name}</option>`,
+        ).join("");
+      }
+
+      function switchTab(tabName) {
+        const views = {
+          home: document.getElementById("view-home"),
+          feed: document.getElementById("view-feed"),
+          qr: document.getElementById("view-qr"),
+        };
+        const tabs = {
+          home: document.getElementById("tab-home"),
+          feed: document.getElementById("tab-feed"),
+          qr: document.getElementById("tab-qr"),
+        };
+
+        Object.entries(views).forEach(([key, el]) => {
+          if (el) el.classList.toggle("hidden", key !== tabName);
+        });
+        Object.entries(tabs).forEach(([key, el]) => {
+          if (el) el.classList.toggle("active", key === tabName);
+        });
+
+        if (tabName === "feed") {
+          renderFeed();
+        } else if (tabName === "qr") {
+          renderQrGrid();
+        }
+      }
+
+      function selectClass(className) {
+        const info = getClassInfo(className);
+        currentClass = info.name;
+
+        const switcher = document.getElementById("class-switcher");
+        if (switcher) switcher.value = currentClass;
+
+        const labelEl = document.getElementById("current-class-label");
+        const badgeEl = document.getElementById("current-class-badge");
+        const dotEl = document.getElementById("current-class-dot");
+        const boxEl = document.getElementById("asset-info-box");
+
+        if (labelEl) labelEl.textContent = `Ghế lớp ${currentClass}`;
+        if (badgeEl) {
+          badgeEl.textContent = `Lớp ${currentClass}`;
+          badgeEl.style.background = info.color;
+        }
+        if (dotEl) dotEl.style.background = info.color;
+        if (boxEl) {
+          boxEl.style.borderColor = info.color;
+          boxEl.style.background = `${info.color}14`;
+        }
+
+        if (selectedReportType) {
+          selectReportType(selectedReportType);
+        }
+        renderLinearStatusBar();
+        renderFeed();
+        startCooldownTicker();
+      }
+
+      function adjustInventoryDelta(step) {
+        const el = document.getElementById("inv-delta");
+        if (!el) return;
+        const nextVal = Math.max(
+          1,
+          Math.min(50, (parseInt(el.value, 10) || 1) + step),
+        );
+        el.value = nextVal;
+        syncInventoryPreview();
+      }
+
+      function toggleDeltaStepperVisibility() {
+        const stateEl = document.getElementById("inv-state");
+        const box = document.getElementById("inv-delta-box");
+        const label = document.getElementById("inv-delta-label");
+        if (!stateEl || !box) return;
+        const st = stateEl.value;
+        if (st === "Đủ") {
+          box.classList.add("hidden");
+        } else {
+          box.classList.remove("hidden");
+          if (label) {
+            label.textContent =
+              st === "Dư"
+                ? "Số ghế đang DƯ (+):"
+                : st === "Thiếu"
+                  ? "Số ghế đang THIẾU (-):"
+                  : "Số ghế đang HƯ:";
+          }
+        }
+        syncInventoryPreview();
+      }
+
+      function getQuickTemplateText(type) {
+        if (type === "found") {
+          return `Lớp tôi đang dư 1 ghế, ai thiếu đến lớp ${currentClass} lấy nhé!`;
+        }
+        if (type === "damage") {
+          return `Để ở cuối lớp ${currentClass}, nhờ thầy cô hoặc bộ phận cơ sở vật chất hỗ trợ sửa ạ.`;
+        }
+        if (type === "inventory") {
+          const countEl = document.getElementById("inv-count");
+          const stateEl = document.getElementById("inv-state");
+          const deltaEl = document.getElementById("inv-delta");
+          const count = countEl ? countEl.value : "42";
+          const state = stateEl ? stateEl.value : "Đủ";
+          const delta = deltaEl
+            ? Math.max(1, parseInt(deltaEl.value, 10) || 1)
+            : 1;
+          const detail =
+            state === "Dư"
+              ? `Dư +${delta} ghế`
+              : state === "Thiếu"
+                ? `Thiếu -${delta} ghế`
+                : state === "Hư"
+                  ? `Hư ${delta} ghế`
+                  : "Đủ";
+          return `Kiểm kê lớp ${currentClass}: tổng ${count} ghế (Tình trạng: ${detail}).`;
+        }
+        return "";
+      }
+
+      function fillQuickTemplate(type) {
+        const text = getQuickTemplateText(type);
+        if (type === "found")
+          document.getElementById("found-note").value = text;
+        if (type === "damage")
+          document.getElementById("damage-note").value = text;
+        if (type === "inventory")
+          document.getElementById("inv-note").value = text;
+      }
+
+      function syncInventoryPreview() {
+        const el = document.getElementById("inv-live-preview");
+        if (el) el.textContent = getQuickTemplateText("inventory");
+      }
+
+      function selectReportType(type) {
+        selectedReportType = type;
+        ["found", "damage", "inventory"].forEach((t) => {
+          document
+            .getElementById(`opt-${t}`)
+            .classList.toggle("selected", t === type);
+        });
+
+        const panel = document.getElementById("report-form-container");
+        panel.classList.remove("hidden");
+
+        if (type === "found") {
+          panel.style.borderColor = "var(--teal)";
+          panel.style.background = "var(--teal-soft)";
+          panel.innerHTML = `
+            <form onsubmit="submitPost(event, 'found')">
+              <div class="quick-fill-row">
+                <label for="found-note" class="form-label" style="margin-bottom:0;">🎁 Ghi chú tìm thấy / dư ghế (Lớp ${currentClass}):</label>
+                <button type="button" class="quick-fill-btn" onclick="fillQuickTemplate('found')">✨ Điền nhanh câu mẫu</button>
+              </div>
+              <textarea id="found-note" rows="3" required class="form-textarea" placeholder="VD: Lớp tôi đang dư 1 ghế, ai thiếu đến lớp ${currentClass} lấy nhé!"></textarea>
+              <button type="submit" class="btn btn-teal btn-block"><i class="fa-solid fa-paper-plane"></i><span>Đăng lên bảng tin 33 lớp</span></button>
+            </form>
+          `;
+        } else if (type === "damage") {
+          panel.style.borderColor = "var(--coral)";
+          panel.style.background = "var(--coral-soft)";
+          panel.innerHTML = `
+            <form onsubmit="submitPost(event, 'damage')">
+              <label for="damage-status" class="form-label">🛠️ Tình trạng hư hỏng:</label>
+              <select id="damage-status" class="form-select">
+                <option value="Gãy chân ghế">Gãy chân ghế</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <div class="quick-fill-row">
+                <label for="damage-note" class="form-label" style="margin-bottom:0;">Ghi chú vị trí (Lớp ${currentClass}):</label>
+                <button type="button" class="quick-fill-btn" onclick="fillQuickTemplate('damage')">✨ Điền nhanh câu mẫu</button>
+              </div>
+              <textarea id="damage-note" rows="2" required class="form-textarea" placeholder="VD: Để ở cuối lớp ${currentClass}..."></textarea>
+              <button type="submit" class="btn btn-coral btn-block"><i class="fa-solid fa-triangle-exclamation"></i><span>Đăng báo cáo hư hỏng</span></button>
+            </form>
+          `;
+        } else if (type === "inventory") {
+          panel.style.borderColor = "var(--lavender)";
+          panel.style.background = "var(--lavender-soft)";
+          const lockedMap = getLockedClasses();
+          const invMap = getClassInventoryMap();
+          const currentInv = invMap[currentClass] || null;
+          const isCountLocked =
+            Boolean(lockedMap[currentClass]) && !isAdminLoggedIn;
+          const initialTotal = currentInv ? currentInv.total : 42;
+          const initialState = currentInv ? currentInv.state : "Đủ";
+          const initialDelta =
+            currentInv && currentInv.delta > 0 ? currentInv.delta : 1;
+          const initialNote = currentInv ? currentInv.note || "" : "";
+
+          panel.innerHTML = `
+            <form onsubmit="submitPost(event, 'inventory')">
+              ${
+                isCountLocked
+                  ? `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#fffbeb; border:1.5px solid #fcd34d; padding:10px 12px; border-radius:12px; margin-bottom:12px; font-size:0.82rem; font-weight:700; color:#92400e;">
+                  <span>🔒 Ô <strong>Tổng số ghế</strong> đã khóa sau lần nhập đầu. Bạn vẫn cập nhật được <strong>Dư / Thiếu / Hư / Đủ</strong> và <strong>Ghi chú</strong> bình thường!</span>
+                  <button
+                    type="button"
+                    class="btn btn-teal"
+                    style="padding:5px 10px; font-size:0.76rem;"
+                    onclick="openCskhModal('Lớp ${currentClass} muốn nhờ CSKH / Admin mở khóa lại ô tổng số ghế (${initialTotal} ghế).')"
+                  >
+                    Nhắn CSKH mở khóa số ghế
+                  </button>
+                </div>
+              `
+                  : `
+                <div style="font-size:0.82rem; font-weight:700; color:#6d28d9; margin-bottom:12px;">
+                  💡 Sau khi gửi lần đầu, chỉ ô <strong>Tổng số ghế</strong> bị khóa lại. Tình trạng <strong>Đủ / Dư / Thiếu / Hư</strong> và <strong>Ghi chú</strong> vẫn mở để cập nhật liên tục!
+                </div>
+              `
+              }
+              <div class="form-grid-2">
+                <div>
+                  <label for="inv-count" class="form-label" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                    <span>Tổng số ghế (Lớp ${currentClass}):</span>
+                    ${isCountLocked ? '<span class="count-locked-badge">🔒 Đã khóa</span>' : ""}
+                  </label>
+                  <input
+                    id="inv-count"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="${initialTotal}"
+                    required
+                    ${isCountLocked ? "disabled" : ""}
+                    class="form-input"
+                    style="${isCountLocked ? "background:#f1f5f9; color:#64748b; cursor:not-allowed;" : ""}"
+                    oninput="syncInventoryPreview()"
+                  />
+                </div>
+                <div>
+                  <label for="inv-state" class="form-label">Tình trạng hiện tại:</label>
+                  <select id="inv-state" class="form-select" onchange="toggleDeltaStepperVisibility()">
+                    <option value="Đủ" ${initialState === "Đủ" ? "selected" : ""}>Đủ</option>
+                    <option value="Dư" ${initialState === "Dư" ? "selected" : ""}>Dư (+)</option>
+                    <option value="Thiếu" ${initialState === "Thiếu" ? "selected" : ""}>Thiếu (-)</option>
+                    <option value="Hư" ${initialState === "Hư" ? "selected" : ""}>Hư</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="inv-delta-box" class="delta-stepper-box ${initialState === "Đủ" ? "hidden" : ""}">
+                <div id="inv-delta-label" style="font-size:0.86rem; font-weight:800; color:#5b21b6; text-align:center;">
+                  ${initialState === "Dư" ? "Số ghế đang DƯ (+):" : initialState === "Thiếu" ? "Số ghế đang THIẾU (-):" : "Số ghế đang HƯ:"}
+                </div>
+                <div class="delta-stepper-row">
+                  <button type="button" class="delta-step-btn" onclick="adjustInventoryDelta(-1)">−</button>
+                  <input
+                    id="inv-delta"
+                    type="number"
+                    min="1"
+                    max="50"
+                    value="${initialDelta}"
+                    class="delta-step-input"
+                    oninput="syncInventoryPreview()"
+                  />
+                  <button type="button" class="delta-step-btn" onclick="adjustInventoryDelta(1)">+</button>
+                </div>
+              </div>
+
+              <div class="quick-fill-row">
+                <label for="inv-note" class="form-label" style="margin-bottom:0;">
+                  📝 Ghi chú kiểm kê thêm (Lớp ${currentClass}):
+                </label>
+                <button type="button" class="quick-fill-btn" onclick="fillQuickTemplate('inventory')">
+                  ✨ Điền nhanh câu mẫu
+                </button>
+              </div>
+              <input
+                id="inv-note"
+                type="text"
+                class="form-input"
+                value="${escapeHtml(initialNote)}"
+                placeholder="Ghi chú thêm cho lớp ${currentClass} (VD: 1 ghế bị gãy)..."
+                oninput="this.dataset.userEdited = this.value.trim() ? '1' : ''; syncInventoryPreview();"
+              />
+
+              <div style="background:#ffffff; border:1.5px solid #ddd6fe; border-radius:14px; padding:12px 14px; margin-bottom:16px; font-size:0.88rem; color:#5b21b6; font-weight:700;">
+                <span>👀 Xem trước nội dung đăng: </span>
+                <span id="inv-live-preview">${escapeHtml(getQuickTemplateText("inventory"))}</span>
+              </div>
+
+              <button type="submit" class="btn btn-lavender btn-block">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Cập nhật trạng thái ghế lên bảng tin</span>
+              </button>
+            </form>
+          `;
+          syncInventoryPreview();
+        }
+        startCooldownTicker();
+      }
+
+      function submitPost(event, type) {
+        event.preventDefault();
+        if (!checkSpamAllowed()) return;
+        let content = "";
+
+        if (type === "found") {
+          content = document.getElementById("found-note").value.trim();
+        } else if (type === "damage") {
+          const status = document.getElementById("damage-status").value;
+          const note = document.getElementById("damage-note").value.trim();
+          content = `Tình trạng: ${status}. Ghi chú: ${note}`;
+        } else if (type === "inventory") {
+          const countInput = document.getElementById("inv-count");
+          const stateInput = document.getElementById("inv-state");
+          const deltaInput = document.getElementById("inv-delta");
+          const noteInput = document.getElementById("inv-note");
+
+          const invMap = getClassInventoryMap();
+          const lockedMap = getLockedClasses();
+          const existingInv = invMap[currentClass];
+          const isCountLocked =
+            Boolean(lockedMap[currentClass]) && !isAdminLoggedIn;
+
+          const count =
+            isCountLocked && existingInv
+              ? existingInv.total
+              : Math.max(
+                  0,
+                  parseInt(countInput ? countInput.value : "0", 10) || 0,
+                );
+          const state = stateInput ? stateInput.value : "Đủ";
+          const delta =
+            state === "Đủ"
+              ? 0
+              : Math.max(
+                  1,
+                  parseInt(deltaInput ? deltaInput.value : "1", 10) || 1,
+                );
+          const extraNote = noteInput ? noteInput.value.trim() : "";
+
+          const stateText =
+            state === "Dư"
+              ? `Dư +${delta} ghế`
+              : state === "Thiếu"
+                ? `Thiếu -${delta} ghế`
+                : state === "Hư"
+                  ? `Hư ${delta} ghế`
+                  : "Đủ";
+
+          invMap[currentClass] = {
+            total: count,
+            state,
+            delta,
+            note: extraNote,
+            updatedAt: new Date().toLocaleTimeString("vi-VN", {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+          saveClassInventoryMap(invMap);
+          markClassInventoryLocked(currentClass);
+
+          content = `Kiểm kê tài sản: Tổng ${count} ghế (Tình trạng: ${stateText}).${extraNote ? ` Ghi chú: ${extraNote}` : ""}`;
+        }
+
+        if (!content) return;
+
+        const posts = getPosts();
+        posts.unshift({
+          id: `p-${Date.now()}`,
+          className: currentClass,
+          type,
+          content,
+          time: "Vừa xong",
+          likes: 0,
+          liked: false,
+          comments: [],
+        });
+
+        savePosts(posts);
+        recordSpamAction();
+        fireConfetti();
+        showToast("Đã đăng thông báo lên bảng tin SCHOOLLINK! 🎉");
+        document
+          .getElementById("report-form-container")
+          .classList.add("hidden");
+        ["found", "damage", "inventory"].forEach((t) => {
+          document.getElementById(`opt-${t}`).classList.remove("selected");
+        });
+        selectedReportType = null;
+        renderLinearStatusBar();
+        renderAdminRingStats();
+        renderFeed();
+      }
+
+      /* ==========================================================================
+         8. FEED & MODERATION
+         ========================================================================== */
+      function setFeedFilter(filter, btnEl) {
+        currentFeedFilter = filter;
+        document
+          .querySelectorAll("#view-feed .filter-pill")
+          .forEach((b) => b.classList.remove("active"));
+        btnEl.classList.add("active");
+        renderFeed();
+      }
+
+      function deletePostByAdmin(postId) {
+        if (!isAdminLoggedIn) return;
+        savePosts(getPosts().filter((p) => p.id !== postId));
+        renderFeed();
+        showToast("Admin đã xóa bài đăng.");
+      }
+
+      function deleteCommentByAdmin(postId, idx) {
+        if (!isAdminLoggedIn) return;
+        const posts = getPosts();
+        const post = posts.find((p) => p.id === postId);
+        if (!post || !post.comments) return;
+        post.comments.splice(idx, 1);
+        savePosts(posts);
+        renderFeed();
+        showToast("Admin đã xóa bình luận.");
+      }
+
+      function buildPostCardHtml(post) {
+        const info = getClassInfo(post.className);
+        const meta =
+          post.type === "found"
+            ? { label: "🎁 Tìm thấy", cls: "type-found" }
+            : post.type === "damage"
+              ? { label: "🛠️ Hư hỏng", cls: "type-damage" }
+              : { label: "📋 Kiểm kê", cls: "type-inventory" };
+
+        const commentsHtml = (post.comments || [])
+          .map(
+            (c, idx) => `
+            <div class="comment-item">
+              <div><strong style="color:${getClassInfo(c.author).color};">Lớp ${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>
+              ${isAdminLoggedIn ? `<button type="button" class="btn-del-mini" onclick="deleteCommentByAdmin('${post.id}', ${idx})"><i class="fa-solid fa-trash"></i></button>` : ""}
+            </div>
+          `,
+          )
+          .join("");
+
+        return `
+          <article class="post-card" style="border-left-color:${info.color};">
+            <div class="post-header">
+              <div class="post-author">
+                <div class="post-avatar" style="background:${info.color};">${escapeHtml(post.className)}</div>
+                <div>
+                  <div class="post-class">Lớp ${escapeHtml(post.className)}</div>
+                  <div class="post-time">${escapeHtml(post.time)}</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="post-type-tag ${meta.cls}">${meta.label}</span>
+                ${isAdminLoggedIn ? `<button type="button" class="btn-del-mini" onclick="deletePostByAdmin('${post.id}')"><i class="fa-solid fa-trash"></i> Xóa</button>` : ""}
+              </div>
+            </div>
+            <div class="post-body">${escapeHtml(post.content)}</div>
+            <div class="post-actions">
+              <button type="button" class="action-btn ${post.liked ? "liked" : ""}" onclick="toggleLike(event, '${post.id}')">
+                <i class="fa-${post.liked ? "solid" : "regular"} fa-heart"></i>
+                <span>${post.likes} Thích</span>
+              </button>
+              <span class="action-btn"><i class="fa-regular fa-comment"></i><span>${(post.comments || []).length} Bình luận</span></span>
+            </div>
+            <div class="comments-box">
+              ${commentsHtml}
+              <form class="comment-form" onsubmit="addComment(event, '${post.id}')">
+                <input type="text" required placeholder="Nhắn với tư cách lớp ${currentClass}..." />
+                <button type="submit">Gửi</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFeed() {
+        const posts = getPosts();
+        const filtered =
+          currentFeedFilter === "all"
+            ? posts
+            : posts.filter((p) => p.type === currentFeedFilter);
+        document.getElementById("feed-count-badge").textContent =
+          `${filtered.length} bài đăng`;
+        document.getElementById("full-feed-list").innerHTML =
+          filtered.length > 0
+            ? filtered.map(buildPostCardHtml).join("")
+            : '<div style="text-align:center; color:#64748b; padding:24px;">Chưa có bài đăng nào 🌱</div>';
+        document.getElementById("home-feed-preview").innerHTML = posts
+          .slice(0, 2)
+          .map(buildPostCardHtml)
+          .join("");
+      }
+
+      function toggleLike(event, postId) {
+        const posts = getPosts();
+        const post = posts.find((p) => p.id === postId);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.likes = Math.max(0, post.likes + (post.liked ? 1 : -1));
+        savePosts(posts);
+        renderFeed();
+        if (post.liked && event?.currentTarget) {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.textContent = "💖";
+          event.currentTarget.appendChild(heart);
+          setTimeout(() => heart.remove(), 750);
+        }
+      }
+
+      function addComment(event, postId) {
+        event.preventDefault();
+        if (!checkSpamAllowed()) return;
+        const text = event.target.querySelector("input").value.trim();
+        if (!text) return;
+        const posts = getPosts();
+        const post = posts.find((p) => p.id === postId);
+        if (!post) return;
+        if (!post.comments) post.comments = [];
+        post.comments.push({ author: currentClass, text });
+        savePosts(posts);
+        recordSpamAction();
+        renderFeed();
+        showToast("Đã gửi bình luận! 💬");
+      }
+
+      /* ==========================================================================
+         9. 33 MÃ QR & IN A4
+         ========================================================================== */
+      function setGradeFilter(grade, btnEl) {
+        currentGradeFilter = grade;
+        document
+          .querySelectorAll("#view-qr .filter-pill")
+          .forEach((b) => b.classList.remove("active"));
+        btnEl.classList.add("active");
+        renderQrGrid();
+      }
+
+      function handleAdminCreateQr(event) {
+        event.preventDefault();
+        if (!isAdminLoggedIn) return;
+        const title = document.getElementById("custom-qr-title").value.trim();
+        const color =
+          document.getElementById("custom-qr-color").value || "#7C3AED";
+        const target = document.getElementById("custom-qr-target").value.trim();
+        if (!title || !target) return;
+
+        const baseUrl = window.location.href.split("?")[0];
+        const qrUrl = /^https?:\/\//i.test(target)
+          ? target
+          : `${baseUrl}?class=${encodeURIComponent(target)}`;
+
+        const list = getCustomQrs();
+        list.unshift({
+          id: `custom-${Date.now()}`,
+          name: title,
+          grade: "custom",
+          color,
+          colorName: "Màu Admin tùy chọn",
+          qrUrl,
+          targetText: target,
+        });
+        saveCustomQrs(list);
+        document.getElementById("custom-qr-title").value = "";
+        document.getElementById("custom-qr-target").value = "";
+        renderQrGrid();
+        fireConfetti();
+        showToast(`Đã tạo mã QR "${title}" thành công!`);
+      }
+
+      function deleteCustomQr(qrId) {
+        if (!isAdminLoggedIn) return;
+        saveCustomQrs(getCustomQrs().filter((i) => i.id !== qrId));
+        renderQrGrid();
+        showToast("Đã xóa mã QR tùy chỉnh.");
+      }
+
+      function renderQrGrid() {
+        const grid = document.getElementById("qr-grid");
+        if (!grid) return;
+        const customItems = getCustomQrs().map((i) => ({
+          ...i,
+          isCustom: true,
+        }));
+        const allItems = [...CLASSES_DATA, ...customItems];
+        const list =
+          currentGradeFilter === "all"
+            ? allItems
+            : currentGradeFilter === "custom"
+              ? customItems
+              : CLASSES_DATA.filter((c) => c.grade === currentGradeFilter);
+
+        const baseUrl = window.location.href.split("?")[0];
+        grid.innerHTML = "";
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:20px;">Chưa có mã QR nào trong nhóm này.</div>`;
+          return;
+        }
+
+        list.forEach((cls) => {
+          const qrUrl =
+            cls.qrUrl || `${baseUrl}?class=${encodeURIComponent(cls.name)}`;
+          const safeId = String(cls.name).replace(/[^a-zA-Z0-9_-]/g, "_");
+          const card = document.createElement("div");
+          card.className = "qr-card";
+          card.style.borderColor = cls.color;
+          card.style.backgroundColor = `${cls.color}0d`;
+          card.innerHTML = `
+            <div class="qr-card-header" style="background:${cls.color};">${cls.isCustom ? "QR: " : "LỚP "}${escapeHtml(cls.name)}</div>
+            <div id="qr-${safeId}" class="qr-holder"></div>
+            <div class="qr-color-label">Màu: ${escapeHtml(cls.colorName)}</div>
+            <div style="display:flex; gap:8px; width:100%;" class="no-print">
+              <button
+                type="button"
+                class="btn btn-soft"
+                style="padding:7px 10px; font-size:0.78rem; flex:1; border-color:${cls.color}; color:${cls.color};"
+                onclick="${cls.isCustom ? `window.open('${escapeHtml(qrUrl)}', '_blank', 'noopener')` : `selectClass('${cls.name}'); switchTab('home');`}"
+              >
+                ${cls.isCustom ? "Mở liên kết" : `Mở lớp ${cls.name}`}
+              </button>
+              ${cls.isCustom && isAdminLoggedIn ? `<button type="button" class="btn-del-mini" onclick="deleteCustomQr('${cls.id}')"><i class="fa-solid fa-trash"></i></button>` : ""}
+            </div>
+          `;
+          grid.appendChild(card);
+
+          const holder = document.getElementById(`qr-${safeId}`);
+          if (typeof QRCode !== "undefined") {
+            new QRCode(holder, {
+              text: qrUrl,
+              width: 114,
+              height: 114,
+              colorDark: cls.color,
+              colorLight: "#ffffff",
+              correctLevel: QRCode.CorrectLevel.M,
+            });
+          } else {
+            holder.innerHTML = `<div style="font-size:0.72rem; color:${cls.color}; font-weight:800;">QR ${escapeHtml(cls.name)}</div>`;
+          }
+        });
+      }
+
+      /* ==========================================================================
+         10. MODAL, CONFETTI, TOAST & INIT
+         ========================================================================== */
+      function openSchoolModal() {
+        document.getElementById("school-modal").classList.remove("hidden");
+      }
+      function closeSchoolModal() {
+        document.getElementById("school-modal").classList.add("hidden");
+      }
+
+      function fireConfetti() {
+        if (typeof confetti === "function") {
+          confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } });
+        }
+      }
+
+      function showToast(msg) {
+        const container = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 250);
+        }, 2800);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        populateClassSwitcher();
+        const params = new URLSearchParams(window.location.search);
+        selectClass(params.get("class") || params.get("lop") || "12B1");
+        syncAdminUi();
+        startCooldownTicker();
+      });
+    </script>
+  </body>
+</html>
